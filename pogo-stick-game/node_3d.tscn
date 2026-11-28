@@ -1,4 +1,4 @@
-[gd_scene format=4 uid="uid://bk7f8e5ug1xvj"]
+[gd_scene format=4 uid="uid://ckfgun045gir"]
 
 [ext_resource type="Script" uid="uid://cowpxpiho4bie" path="res://bushes.gd" id="1_6iypd"]
 [ext_resource type="Script" uid="uid://ctjk1r055yceo" path="res://node_3d.gd" id="1_j3e5s"]
@@ -47,6 +47,9 @@
 [ext_resource type="Texture2D" uid="uid://mva1upksq7cu" path="res://purpl;e.png" id="36_vmvb8"]
 [ext_resource type="Script" uid="uid://btc4aovf68mfu" path="res://room_2.gd" id="40_pf4ct"]
 [ext_resource type="Script" uid="uid://h3ldxhqca7fb" path="res://area_3d.gd" id="42_5w2ad"]
+[ext_resource type="Script" uid="uid://bpe2k5i5g37y" path="res://ammo_debug.gd" id="42_ykyjb"]
+[ext_resource type="Script" uid="uid://cd5rp2jr25bxm" path="res://gun.gd" id="43_sivbr"]
+[ext_resource type="Script" uid="uid://dvrrvu4c27mg8" path="res://rounds_debug.gd" id="44_4yprr"]
 [ext_resource type="Script" uid="uid://inxct8bx6tks" path="res://combo_system.gd" id="46_wwdad"]
 [ext_resource type="Script" uid="uid://xseihmske53i" path="res://combo_timer_display_debug.gd" id="47_ykyjb"]
 [ext_resource type="Script" uid="uid://dsg01nira8ow7" path="res://current_combo.gd" id="48_sivbr"]
@@ -845,6 +848,22 @@ texture_progress = ExtResource("15_jsnrv")
 script = ExtResource("8_dhlwf")
 Type = 2
 
+[node name="Reload" type="TextureProgressBar" parent="CanvasLayer/Meters" unique_id=149227409 groups=["PlayerMeters"]]
+texture_filter = 1
+layout_mode = 0
+offset_left = -438.0
+offset_top = 469.00003
+offset_right = -288.0
+offset_bottom = 969.00006
+rotation = -1.57033
+scale = Vector2(0.1700815, 0.1700815)
+fill_mode = 2
+stretch_margin_bottom = 500
+texture_over = ExtResource("10_cdqbm")
+texture_progress = ExtResource("11_wlxy5")
+script = ExtResource("8_dhlwf")
+Type = 3
+
 [node name="HBoxContainer3" type="HBoxContainer" parent="CanvasLayer/Meters" unique_id=2140142583]
 layout_mode = 0
 offset_left = -294.0
@@ -1130,6 +1149,29 @@ script = ExtResource("25_5t8nk")
 [node name="PizzaSlice" parent="Player/Body/CameraPivot" unique_id=539387127 instance=ExtResource("35_qpkl4")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -11.445277, 4093.4207, 20.664984)
 
+[node name="Gun" type="Node3D" parent="Player" unique_id=887927389]
+script = ExtResource("43_sivbr")
+
+[node name="ammo debug" type="Label" parent="Player/Gun" unique_id=1310143709]
+offset_left = 560.0
+offset_top = 401.0
+offset_right = 716.0
+offset_bottom = 460.0
+theme_override_fonts/font = ExtResource("12_imku0")
+theme_override_font_sizes/font_size = 32
+script = ExtResource("42_ykyjb")
+
+[node name="rounds debug" type="Label" parent="Player/Gun" unique_id=1930720015]
+offset_left = 560.0
+offset_top = 337.0
+offset_right = 716.0
+offset_bottom = 396.0
+theme_override_fonts/font = ExtResource("12_imku0")
+theme_override_font_sizes/font_size = 32
+script = ExtResource("44_4yprr")
+
+[node name="ReloadTimer" type="Timer" parent="Player/Gun" unique_id=1746111297]
+
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=476251150]
 
 [node name="pizzas" type="Node" parent="." unique_id=298163770]
@@ -1367,6 +1409,7 @@ shape = SubResource("BoxShape3D_onfq4")
 [connection signal="all_enemies_dead" from="enemies" to="InGameTimer" method="_on_enemies_all_enemies_dead"]
 [connection signal="body_entered" from="Player/Body/groundpoundcollision" to="Player/Body" method="_on_area_3d_body_entered"]
 [connection signal="body_entered" from="Player/Body/groundpoundcollision" to="Player/Body" method="_on_groundpoundcollision_body_entered"]
+[connection signal="timeout" from="Player/Gun/ReloadTimer" to="Player/Gun" method="_on_reload_timer_timeout"]
 [connection signal="timeout" from="pizzas/PizzaSpawnTimer" to="pizzas" method="_on_pizza_spawn_timer_timeout"]
 [connection signal="timeout" from="InGameTimer" to="Player" method="_on_in_game_timer_timeout"]
 [connection signal="timeout" from="ComboSystem/ComboRunoutTimer" to="ComboSystem" method="_on_combo_runout_timer_timeout"]

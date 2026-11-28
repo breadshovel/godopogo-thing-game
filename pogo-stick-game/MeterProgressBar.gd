@@ -3,7 +3,8 @@ class_name MeterProgressBar extends TextureProgressBar
 enum MeterType {
 	Health,
 	Charge,
-	Zap
+	Zap,
+	Reload
 }
 
 const CHARGE_INCREASE: float = 40
@@ -36,3 +37,7 @@ func update_progressive_charge(increase: bool, deltaTime: float):
 		value_float = maxf(0.0, value_float - CHARGE_DECREASE*deltaTime)
 		
 	value = round(value_float)
+	
+func update_reload(time_left, reload_time, deltaTime: float):
+	value_float = (time_left / reload_time) * 100
+	value = ceil(value_float)
