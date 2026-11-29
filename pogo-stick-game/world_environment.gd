@@ -12,8 +12,11 @@ func _process(delta: float) -> void:
 	pass
 	
 func enable_fog():
+	if $"../pizzas".yellow:
+		environment.fog_light_color = Color("#a58750")
+	else:
+		environment.fog_light_color = Color("#3c4aa2")
 	environment.fog_enabled = true
-	environment.fog_light_color = Color("#a58750")
 
 func disable_fog():
 	environment.fog_enabled = false

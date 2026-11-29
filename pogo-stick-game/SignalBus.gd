@@ -9,9 +9,16 @@ signal enemy_died
 signal combo_started
 signal combo_ended
 signal shoot
+signal reload_completed
 
 var player_teleport_position
 
+func announce(message, time, position):
+	announcer_signal.emit(message, time, position)
+
+func reload_complete(gun_name, shots_cap_amount):
+	reload_completed.emit(gun_name, shots_cap_amount)
+  
 func signal_create(signalName: StringName, args: Array = []) -> Signal:
 	add_user_signal(signalName, args)
 	var newSignal := Signal(self, signalName)
@@ -23,6 +30,3 @@ func signal_get_or_create(signalName: StringName, args: Array = []) -> Signal:
 		return signals[signalName]
 		
 	return signal_create(signalName, args)
-
-func announce(msg, time, pos):
-	announcer_signal.emit(msg, time, pos)

@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://disajumbkcjq8"]
+
+[ext_resource type="Script" uid="uid://rocv7xetjh0d" path="res://reload_timer.gd" id="1_txysw"]
+
+[node name="ReloadTimer" type="Timer" unique_id=53269904]
+script = ExtResource("1_txysw")
+
+[connection signal="timeout" from="." to="." method="_on_timeout"]

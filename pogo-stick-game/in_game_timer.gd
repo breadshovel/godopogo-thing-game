@@ -21,9 +21,9 @@ func _on_enemies_all_enemies_dead() -> void:
 	stop() # Replace with function body.
 
 func slow_down():
-	slow_down_scale *= 10
-	start(time_left*10)
+	slow_down_scale *= 1#10
+	start(time_left*1)#10)
 
 func speed_up():
-	slow_down_scale /= 10
-	start(time_left/10)
+	slow_down_scale /= 1#10
+	start(time_left/1)#10)

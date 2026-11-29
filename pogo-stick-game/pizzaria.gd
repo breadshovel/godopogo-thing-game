@@ -1,5 +1,7 @@
 extends StaticBody3D
 
+@export var teleport_pos: Vector3
+
 signal pizzaria_entered
 
 # Called when the node enters the scene tree for the first time.
@@ -18,6 +20,6 @@ func _on_despawn_timer_timeout() -> void:
 
 func _on_pizzaria_body_entered(body: Node3D) -> void:
 	if body.get_parent().name == "Player":
-		body.global_position = Vector3(146.458, 30.2, 50)
+		body.global_position = teleport_pos
 		SignalBus.pizzaria_entered.emit()
 		SignalBus.player_teleport_position = Vector3(global_position.x, global_position.y + 10, global_position.z)
