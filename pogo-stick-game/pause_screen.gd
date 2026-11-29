@@ -4,7 +4,7 @@ var pause1 = load("res://Textures/paused1.png")
 var pause2 = load("res://Textures/paused2.png")
 
 @onready var NodeParent = $"."
-@onready var pause_screen: Sprite2D = $CanvasLayer/PauseScreen
+@onready var pause_screen: Sprite2D = $"."
 
 func _on_pause_timer_timeout() -> void:
 	if texture.resource_path == "res://Textures/paused1.png":

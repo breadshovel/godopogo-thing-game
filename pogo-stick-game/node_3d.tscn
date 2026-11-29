@@ -240,21 +240,6 @@ material = SubResource("StandardMaterial3D_noarx")
 top_radius = 0.2475586
 bottom_radius = 0.2475586
 
-[sub_resource type="GDScript" id="GDScript_4vnpt"]
-resource_name = "CameraPivot"
-script/source = "extends Node3D
-
-#variables
-@onready var player_body = $\"..\"
-var camera_ypos: float
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	
-	camera_ypos = 0 - player_body.position.y + .5 # subtracts player pos from relative camera pivot pos, basically keeping it in the same place
-	position.y = camera_ypos # applies to position
-"
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q8b2m"]
 albedo_color = Color(0.5019608, 0.26666668, 0, 1)
 
@@ -686,6 +671,7 @@ offset_right = 879.00006
 offset_bottom = 587.0
 rotation = -1.6580628
 scale = Vector2(0.25, 0.25)
+value = 100.0
 fill_mode = 2
 stretch_margin_bottom = 500
 texture_over = ExtResource("10_cdqbm")
@@ -905,11 +891,8 @@ transform = Transform3D(4.9665465, 0, -1.4210855e-14, 0, -0.008329882, 0, 1.4210
 mesh = SubResource("CylinderMesh_a0tk4")
 script = ExtResource("3_a0tk4")
 
-[node name="CameraPivot" type="Node3D" parent="Player/Body" unique_id=83937468]
-script = SubResource("GDScript_4vnpt")
-
-[node name="Camera3D" type="Camera3D" parent="Player/Body/CameraPivot" unique_id=1290339716]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.252776e-12, 0, 5.999859)
+[node name="Camera3D" type="Camera3D" parent="Player" unique_id=1290339716]
+transform = Transform3D(-4.371139e-08, 0, -0.9999999, 0, 0.9999999, 0, 1, 0, -4.3711385e-08, 25.499142, 1.477, -2.622684e-07)
 visible = false
 current = true
 script = ExtResource("25_5t8nk")
