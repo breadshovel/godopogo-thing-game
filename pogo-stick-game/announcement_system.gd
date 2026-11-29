@@ -16,4 +16,3 @@ func create_announcer(message, time, label_pos):
 	add_child(announcer)
 	announcer.position = label_pos
 	announcer.announce(message, time)
-	#pass

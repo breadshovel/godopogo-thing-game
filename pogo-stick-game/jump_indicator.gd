@@ -1,12 +1,10 @@
 extends MeshInstance3D
 
-@onready var player = get_parent()
-
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	visible = false
+	PlayerController.Constants.ON_HJUMP_ENTERED.connect(func(_a): visible = true)
+	PlayerController.Constants.ON_HJUMPED.connect(func(_a): visible = false)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(_delta: float) -> void:
-	position.y = (player.global_position.y * -1) + .5
-	visible = player.ready_to_jump
+#func _process(_delta: float) -> void:
+#	position.y = (player.global_position.y * -1) + .5

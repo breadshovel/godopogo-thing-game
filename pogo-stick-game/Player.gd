@@ -1,6 +1,10 @@
 class_name Player extends Node3D
 
-var controller
+var controller: PlayerController
+var body_gloposition: Vector3:
+	get:
+		return controller.global_position
+
 var ran_out_of_time = false
 var pizza_amount = 3
 var egg_shells = 0
@@ -8,8 +12,7 @@ var egg_shells = 0
 #literally just set starting point
 func _ready() -> void:
 	controller = $Body
-	controller.init(manage_starting_health(), $Body/Area3D/CollisionShape3D)
-	position = Vector3(31.499, 1.477, 0)
+	controller.init(manage_starting_health(), $Body/groundpoundcollision/CollisionShape3D)
 	$"../enemies".all_enemies_dead.connect(heal_based_on_time_left)
 	SignalBus.enemy_died.connect(enemy_kill_payout)
 
