@@ -3,12 +3,18 @@ extends CharacterBody3D
 var damage_sound: AudioStream = preload("res://Sounds/Bite.wav")
 var death_sound: AudioStream = preload("res://universfield-dramatic-death-collapse-352720.mp3")
 
-var SPEED = randf_range(3, 15)#5.0
+var SPEED = randf_range(4.5, 23)#5.0
 var speed_backup = SPEED
 const JUMP_VELOCITY = 7
 var jump = false
 var movement_decision: Vector2
 var health = 100
+
+func _ready() -> void:
+	if SPEED >= 15:
+		var material = $MeshInstance3D.get_active_material(0)
+#		if material:
+		material.albedo_color = Color.RED
 
 func _physics_process(delta: float) -> void:
 	#if die, die
@@ -19,7 +25,7 @@ func _physics_process(delta: float) -> void:
 		die()
 	
 	#find player
-	var player = get_tree().current_scene.find_child("Player").controller
+	var player = $"../../Player/Body"
 	
 	# Add the gravity.
 	if not is_on_floor():
@@ -75,7 +81,7 @@ func _physics_process(delta: float) -> void:
 		
 		#if thing im colliding with is in enemy folder, take damage as player
 		if collider.name == "Body":
-			if not collider.ground_pound:
+			if not collider.ground_pound and not collider.on_high_jump:
 				collider.health -= 1
 			#if randf_range(0, 10) < 1:
 				#HEALTH -= 10
@@ -84,7 +90,7 @@ func _physics_process(delta: float) -> void:
 func _on_timer_timeout() -> void:
 	jump = true # Replace with function body.
 	$Timer.wait_time = randf_range(0, 3)
-	
+	set_collision_mask_value(2, true)
 	#reset speed if got ground pounded
 	SPEED = speed_backup
 	
@@ -104,11 +110,13 @@ func take_damage() -> void:
 	health -= 25
 
 func die() -> void:
+	SignalBus.enemy_died.emit()
 	SoundSystem.play_audiostream(death_sound, .17)
 	queue_free() # Replace with function body.
 	
 func knockback() -> void:
 	health -= 50
+	set_collision_mask_value(2, false)
 	movement_decision = Vector2(0, 1)
 	$Timer.start(3)
 	SPEED = 20

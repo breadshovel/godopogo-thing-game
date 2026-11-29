@@ -15,11 +15,11 @@ class Constants:
 	])
 	
 	#sound
-	static var TROMBOING: AudioStream = preload("res://07 Tromboing.mp3")
-	static var THUNK: AudioStream = preload("res://83 Thunk.mp3")
+	static var TROMBOING: AudioStream = preload("res://Sounds/07 Tromboing.mp3")
+	static var THUNK: AudioStream = preload("res://Sounds/83 Thunk.mp3")
 	
 	# velocity
-	static var SPEED: float = 10.0
+	static var SPEED: float = 15.0
 	static var HIGH_JUMP_VELOCITY: float = 15.0
 	static var REGULAR_JUMP_VELOCITY: float = 4.5
 	# input
@@ -41,6 +41,16 @@ var already_on_ground: bool
 
 var charge: float
 var jump_velocity: float
+var extra_health_bar
+var extra_health: float
+var recoil_direction: Vector3 = Vector3.ZERO
+var recoil_friction
+var direction
+var move_vel: Vector3 = Vector3.ZERO
+
+var recoil_amount
+
+@onready var plr = $".."
 
 func init(hitpoints: int, cs3D: CollisionShape3D):
 	position = Vector3(31.499, 1.477, 0)
@@ -60,11 +70,8 @@ func init(hitpoints: int, cs3D: CollisionShape3D):
 	for node in get_tree().get_nodes_in_group("PlayerMeters"):
 		if node is MeterProgressBar:
 			meters[node.Type] = node
-
-func _on_area_3d_body_entered(body: Node3D) -> void:
-	if ground_pound and body.get_parent().name == "enemies":
-		#print(body.name)
-		body.knockback()
+			
+	$"../Gun".set_gun("Shotgun")
 
 func high_jump():
 	velocity.y = jump_velocity
@@ -74,7 +81,16 @@ func high_jump():
 var space_hold: float = 0.0
 func input_update(deltaTime: float):
 	meters[MeterProgressBar.MeterType.Health].update_bar(health)
-	meters[MeterProgressBar.MeterType.Zap].update_progressive_zap(deltaTime)
+
+	extra_health_bar = $"../../CanvasLayer/Meters/PlayerExtraHealthBar"
+	
+	if health > 100:
+		extra_health = health - 100
+		
+		extra_health_bar.visible = true
+		extra_health_bar.update_bar(extra_health)
+	else:
+		extra_health_bar.visible = false
 		
 	if space_hold >= Constants.CHARGE_HOLD_THRESHOLD && Input.is_action_pressed("ui_accept"):
 		meters[MeterProgressBar.MeterType.Charge].update_progressive_charge(true, deltaTime)
@@ -105,6 +121,14 @@ func input_update(deltaTime: float):
 		ground_pound = true
 		on_high_jump = false
 		SoundSystem.play_audiostream(Constants.THUNK, 0.28)
+		
+	if Input.is_action_just_pressed("shoot") and $"../..".game_start:
+		var gun_fired = $"../Gun".fire()
+		
+		if gun_fired:
+			recoil_amount = $"../Gun".recoil_amount
+			recoil_direction = -(transform.basis * Vector3(0, 0, -1)).normalized()
+			recoil_friction = 1
 
 #func _unhandled_input(event: InputEvent) -> void:
 	#if (event is InputEventMouseMotion):
@@ -122,16 +146,22 @@ func input_update(deltaTime: float):
 		#)
 
 func physics_control(delta: float):
+	
 	#--------------------------DEATH LOGIC----------------------------
 	if position.y <= 0:
 		health = 0
 		
+	#------------------IF RIGHT CLICK USE A PIZZA I GUESS-------------
+	pizza_healing()
+	
+	
+	
 	#------------------------MOVEMENT LOGIC----------------------------
 	
 	#if theres a ground pound, override all phyisics
 	if !ground_pound:
 		#make sure scale is right
-		$CollisionShape3D.scale = Vector3(1, 1, 1)
+		#$CollisionShape3D.scale = Vector3(1, 1, 1)
 		
 		# Add the gravity.ss
 		if !is_on_floor():
@@ -158,19 +188,33 @@ func physics_control(delta: float):
 		# As good practice, you should replace UI actions with custom gameplay acations.
 		# ^ why haven't you changed this? (from zmopd)
 		var input_dir := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
-		var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
-		if direction && !(Input.is_action_pressed("ui_accept") && is_on_floor() && ready_to_jump):
-			velocity.x = direction.x * Constants.SPEED
-			velocity.z = direction.z * Constants.SPEED
+		move_vel = (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+		if move_vel && !(Input.is_action_pressed("ui_accept") && is_on_floor() && ready_to_jump):
+			move_vel.x = move_vel.x * Constants.SPEED
+			move_vel.z = move_vel.z * Constants.SPEED
 		else:
-			velocity.x = move_toward(velocity.x, 0, Constants.SPEED)
-			velocity.z = move_toward(velocity.z, 0, Constants.SPEED)
+			move_vel.x = move_toward(move_vel.x, 0, Constants.SPEED)
+			move_vel.z = move_toward(move_vel.z, 0, Constants.SPEED)
 		
 		# if on floor and jump cooldown is on, sets jump cooldown to false and resets jump tihng
 		if is_on_floor():
 			if not Input.is_action_pressed("ui_accept"):
 				jump_velocity = Constants.REGULAR_JUMP_VELOCITY
 				ready_to_jump = false
+				
+		if recoil_direction:
+			velocity.x = (recoil_direction.x * recoil_amount * recoil_friction) + move_vel.x
+			velocity.z = (recoil_direction.z * recoil_amount * recoil_friction) + move_vel.z
+		else:
+			velocity.x = move_vel.x
+			velocity.z = move_vel.z
+			
+		#friction calculation	
+		if recoil_friction:
+			if on_high_jump:
+				recoil_friction /= exp(3 * delta)
+			else:
+				recoil_friction /= exp(10 * delta)
 				
 		move_and_slide()
 	
@@ -179,4 +223,27 @@ func physics_control(delta: float):
 		
 		if position.y <= 1.5:
 			ground_pound = false
-			collision_shape.scale = Vector3(1, 1, 1)
+			#collision_shape.scale = Vector3(1, 1, 1)
+
+
+func _on_groundpoundcollision_body_entered(body: Node3D) -> void:
+	if ground_pound and body.get_parent().name == "enemies":
+		#print(body.name)
+		body.knockback()
+		
+func pizza_healing():
+	if Input.is_action_just_pressed("heal") and plr.pizza_amount > 0:
+		plr.extra_health_managment(75)
+		plr.pizza_amount -= 1
+
+##extremely stupid way of fixing it
+#func _ready() -> void:
+	#ground_pound = true
+	#on_high_jump = true
+	#ground_pound = false
+	#on_high_jump = false
+	#ground_pound = true
+	#on_high_jump = true
+	#ground_pound = false
+	#on_high_jump = false
+	#
