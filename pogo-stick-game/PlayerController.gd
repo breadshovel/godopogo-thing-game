@@ -17,6 +17,9 @@ class Constants:
 	static var MOUSE_SENSITIVITY: float = 0.001
 	static var CHARGE_HOLD_THRESHOLD: float = 0.0
 	
+	#pictures
+	
+	
 var health: int
 var collision_shape: CollisionShape3D
 
@@ -35,8 +38,16 @@ var recoil_direction: Vector3 = Vector3.ZERO
 var recoil_friction
 var direction
 var move_vel: Vector3 = Vector3.ZERO
-
+var current_hotbar_item = 1
 var recoil_amount
+
+var in_building := false
+
+
+var inventory = {
+	1: "Pistol",
+	2: "Shotgun"
+}
 
 @onready var plr = $".."
 
@@ -57,13 +68,24 @@ func init(hitpoints: int, cs3D: CollisionShape3D):
 		if node is MeterProgressBar:
 			meters[node.Type] = node
 			
-	$"../Gun".set_gun("Shotgun")
+	$"../Gun".set_gun(inventory[current_hotbar_item])
 
 var space_hold: float = 0.0
+
+func _ready() -> void:
+	SignalBus.pizzaria_entered.connect(declare_in_building)
+	SignalBus.pizzaria_exited.connect(declare_out_building)	
+
 func input_update(deltaTime: float):
 	meters[MeterProgressBar.MeterType.Health].update_bar(health)
 
 	extra_health_bar = $"../../CanvasLayer/Meters/PlayerExtraHealthBar"
+	
+	if Input.is_action_just_pressed("scroll_up") or Input.is_action_just_pressed("scroll_down"):
+		if current_hotbar_item == 1:
+			current_hotbar_item = 2
+		else:
+			current_hotbar_item = 1
 	
 	if health > 100:
 		extra_health = health - 100
@@ -93,7 +115,7 @@ func input_update(deltaTime: float):
 		on_high_jump = false
 		SoundSystem.play_audiostream(Constants.THUNK, 0.28)
 		
-	if Input.is_action_just_pressed("shoot") and $"../..".game_start:
+	if Input.is_action_just_pressed("shoot"):# and $"../..".game_start:
 		var gun_fired = $"../Gun".fire()
 		
 		if gun_fired:
@@ -118,6 +140,9 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func physics_control(delta: float):
 	
+	#---switchguns----
+	$"../Gun".set_gun(inventory[current_hotbar_item])
+	
 	#--------------------------DEATH LOGIC----------------------------
 	if position.y <= 0:
 		health = 0
@@ -139,7 +164,7 @@ func physics_control(delta: float):
 			velocity += get_gravity() * delta
 
 		#jump higher if jump is pressed and chargeometer is full
-		if Input.is_action_pressed("ui_accept") and meters[MeterProgressBar.MeterType.Charge].value == 100:
+		if Input.is_action_pressed("ui_accept") and (meters[MeterProgressBar.MeterType.Charge].value == 100 or in_building == true):
 			jump_velocity = Constants.HIGH_JUMP_VELOCITY
 			ready_to_jump = true
 		
@@ -220,3 +245,11 @@ func pizza_healing():
 	#ground_pound = false
 	#on_high_jump = false
 	#
+
+func declare_in_building():
+	in_building = true
+	$"../../CanvasLayer/Meters/Chargeometer".texture_over = $"../../CanvasLayer/Meters/Chargeometer".PROGRESS_BAR_EMPTY_GOLD
+	
+func declare_out_building():
+	in_building = false
+	$"../../CanvasLayer/Meters/Chargeometer".texture_over = $"../../CanvasLayer/Meters/Chargeometer".PROGRESS_BAR_EMPTY

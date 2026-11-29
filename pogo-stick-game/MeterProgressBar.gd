@@ -1,5 +1,8 @@
 class_name MeterProgressBar extends TextureProgressBar
 
+@export var PROGRESS_BAR_EMPTY_GOLD = preload("res://Textures/progress bar empty GOLD.png")
+@export var PROGRESS_BAR_EMPTY = preload("res://progress bar empty.png")
+
 enum MeterType {
 	Health,
 	Charge,
@@ -21,6 +24,8 @@ func start() -> void:
 	else:
 		print("idiot")
 
+
+
 # class methods
 func update_bar(newValue: float):
 	value = newValue
@@ -31,12 +36,15 @@ func update_progressive_zap(increase, deltaTime: float):
 	value = ceil(value_float)
 
 func update_progressive_charge(increase: bool, deltaTime: float):
-	if (increase):
-		value_float += CHARGE_INCREASE * deltaTime
+	if !$"../../../Player/Body".in_building:
+		if (increase):
+			value_float += CHARGE_INCREASE * deltaTime
+		else:
+			value_float = maxf(0.0, value_float - CHARGE_DECREASE*deltaTime)
+			
+		value = round(value_float)
 	else:
-		value_float = maxf(0.0, value_float - CHARGE_DECREASE*deltaTime)
-		
-	value = round(value_float)
+		value = 100
 	
 func update_reload(time_left, reload_time, deltaTime: float):
 	value_float = (time_left / reload_time) * 100

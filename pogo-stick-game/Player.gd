@@ -2,7 +2,7 @@ class_name Player extends Node3D
 
 var controller
 var ran_out_of_time = false
-var pizza_amount = 0
+var pizza_amount = 3
 var egg_shells = 0
 
 #literally just set starting point
@@ -76,7 +76,7 @@ func enemy_kill_payout():
 	
 		SignalBus.announce("COMBO " + str($"../ComboSystem".displayed_combo_count) + "\n" + 
 						   "+" + str($"../ComboSystem".eggshells_payout()) + "EGG SHELLS" + "\n" +
-						   "+1 TIME", 1, Vector2(randf_range(-50, 50), randf_range(-70, -10)))
+						   "+1 TIME", 1, Vector2(randf_range(-200, 200), randf_range(-100, 300)))
 		
 	
 	
