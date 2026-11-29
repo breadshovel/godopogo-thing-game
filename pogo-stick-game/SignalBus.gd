@@ -24,5 +24,5 @@ func signal_get_or_create(signalName: StringName, args: Array = []) -> Signal:
 		
 	return signal_create(signalName, args)
 
-func announce(message, time, position):
-	announcer_signal.emit(message, time, position)
+func announce(msg, time, pos):
+	announcer_signal.emit(msg, time, pos)

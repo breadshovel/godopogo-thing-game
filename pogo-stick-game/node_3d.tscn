@@ -1114,9 +1114,6 @@ current = true
 fov = 119.2
 script = ExtResource("25_5t8nk")
 
-[node name="PizzaSlice" parent="Player/Body/CameraPivot" unique_id=539387127 instance=ExtResource("35_qpkl4")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -11.445277, 4093.4207, 20.664984)
-
 [node name="Gun" type="Node3D" parent="Player" unique_id=887927389]
 script = ExtResource("43_sivbr")
 
@@ -1139,6 +1136,9 @@ theme_override_font_sizes/font_size = 32
 script = ExtResource("44_4yprr")
 
 [node name="ReloadTimer" type="Timer" parent="Player/Gun" unique_id=1746111297]
+
+[node name="Player_Body_CameraPivot#PizzaSlice" parent="." unique_id=539387127 instance=ExtResource("35_qpkl4")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -11.445277, 4093.4207, 20.664984)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=476251150]
 

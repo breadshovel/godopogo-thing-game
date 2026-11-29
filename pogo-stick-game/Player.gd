@@ -12,8 +12,7 @@ var egg_shells = 0
 #literally just set starting point
 func _ready() -> void:
 	controller = $Body
-	controller.init(manage_starting_health(), $Body/Area3D/CollisionShape3D)
-	position = Vector3(31.499, 1.477, 0)
+	controller.init(manage_starting_health(), $Body/groundpoundcollision/CollisionShape3D)
 	$"../enemies".all_enemies_dead.connect(heal_based_on_time_left)
 	SignalBus.enemy_died.connect(enemy_kill_payout)
 
