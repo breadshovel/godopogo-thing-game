@@ -1,6 +1,10 @@
 class_name Player extends Node3D
 
-var controller
+var controller: PlayerController
+var body_gloposition: Vector3:
+	get:
+		return controller.global_position
+
 var ran_out_of_time = false
 var pizza_amount = 0
 var egg_shells = 0

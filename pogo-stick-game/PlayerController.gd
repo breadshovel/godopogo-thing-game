@@ -3,6 +3,17 @@ class_name PlayerController extends CharacterBody3D
 # written by: zmopd 11/18/26
 
 class Constants:
+	static var ON_HJUMP_ENTERED: Signal = SignalBus.signal_create("on_jump_entered", [
+		{ "name": "controller", "type": TYPE_OBJECT }
+	])
+	static var ON_HJUMPED: Signal = SignalBus.signal_create("on_jumped", [
+		{ "name": "controller", "type": TYPE_OBJECT },
+		{ "name": "velocity", "type": TYPE_FLOAT }
+	])
+	static var ON_HJUMP_ENDED: Signal = SignalBus.signal_create("on_jump_ended", [
+		{ "name": "controller", "type": TYPE_OBJECT }
+	])
+	
 	#sound
 	static var TROMBOING: AudioStream = preload("res://Sounds/07 Tromboing.mp3")
 	static var THUNK: AudioStream = preload("res://Sounds/83 Thunk.mp3")
@@ -26,6 +37,7 @@ var ms_captured: bool
 var ground_pound: bool
 var on_high_jump: bool
 var ready_to_jump: bool
+var already_on_ground: bool
 
 var charge: float
 var jump_velocity: float
@@ -41,9 +53,11 @@ var recoil_amount
 @onready var plr = $".."
 
 func init(hitpoints: int, cs3D: CollisionShape3D):
+	position = Vector3(31.499, 1.477, 0)
 	self.health = hitpoints
 	self.collision_shape = cs3D
 	
+	self.already_on_ground = is_on_floor()
 	self.ms_captured = true
 	self.ground_pound = false
 	self.on_high_jump = false
@@ -58,6 +72,11 @@ func init(hitpoints: int, cs3D: CollisionShape3D):
 			meters[node.Type] = node
 			
 	$"../Gun".set_gun("Shotgun")
+
+func high_jump():
+	velocity.y = jump_velocity
+	already_on_ground = false
+	Constants.ON_HJUMPED.emit(self)
 
 var space_hold: float = 0.0
 func input_update(deltaTime: float):
@@ -82,6 +101,16 @@ func input_update(deltaTime: float):
 		space_hold = 0
 		meters[MeterProgressBar.MeterType.Charge].update_progressive_charge(true, deltaTime)
 	
+	#jump higher if jump is pressed and chargeometer is full
+	if Input.is_action_pressed("ui_accept") and meters[MeterProgressBar.MeterType.Charge].value == 100:
+		jump_velocity = Constants.HIGH_JUMP_VELOCITY
+		ready_to_jump = true
+		Constants.ON_HJUMP_ENTERED.emit(self)
+	
+	if is_on_floor() && !already_on_ground:
+		already_on_ground = true
+		Constants.ON_HJUMP_ENDED.emit(self)
+	
 	#R toggles mouse capture
 	if Input.is_action_just_pressed(Constants.CENTER_MOUSE):
 		ms_captured = !ms_captured
@@ -101,20 +130,20 @@ func input_update(deltaTime: float):
 			recoil_direction = -(transform.basis * Vector3(0, 0, -1)).normalized()
 			recoil_friction = 1
 
-func _unhandled_input(event: InputEvent) -> void:
-	if (event is InputEventMouseMotion):
-		rotate_y(-event.screen_relative.x * Constants.MOUSE_SENSITIVITY)
-		var camera_pivot = $CameraPivot
-
-		# Rotate camera up and down
-		camera_pivot.rotate_x(-event.screen_relative.y * Constants.MOUSE_SENSITIVITY)
-
-		# Prevent camera from flipping upside down
-		camera_pivot.rotation.x = clamp(
-			camera_pivot.rotation.x,
-				deg_to_rad(-89),
-				deg_to_rad(10)
-		)
+#func _unhandled_input(event: InputEvent) -> void:
+	#if (event is InputEventMouseMotion):
+		#rotate_y(-event.screen_relative.x * Constants.MOUSE_SENSITIVITY)
+		#var camera_pivot = $CameraPivot
+#
+		## Rotate camera up and down
+		#camera_pivot.rotate_x(-event.screen_relative.y * Constants.MOUSE_SENSITIVITY)
+#
+		## Prevent camera from flipping upside down
+		#camera_pivot.rotation.x = clamp(
+			#camera_pivot.rotation.x,
+				#deg_to_rad(-89),
+				#deg_to_rad(10)
+		#)
 
 func physics_control(delta: float):
 	
@@ -137,19 +166,17 @@ func physics_control(delta: float):
 		# Add the gravity.ss
 		if !is_on_floor():
 			velocity += get_gravity() * delta
-
-		#jump higher if jump is pressed and chargeometer is full
-		if Input.is_action_pressed("ui_accept") and meters[MeterProgressBar.MeterType.Charge].value == 100:
-			jump_velocity = Constants.HIGH_JUMP_VELOCITY
-			ready_to_jump = true
-		
+			
 		# Handle jump.
 		#if Input.is_action_just_pressed("ui_accept") and is_on_floor():
 		#	velocity.y = JUMP_VELOCITY
 		if is_on_floor() && (!Input.is_action_pressed("ui_accept") || !ready_to_jump):
-			velocity.y = jump_velocity
-			on_high_jump = false
+			if jump_velocity == Constants.HIGH_JUMP_VELOCITY:
+				high_jump()
+			else:
+				velocity.y = jump_velocity
 			
+			on_high_jump = false
 			#if max jump, then reset chargeometer
 			if ready_to_jump:
 				meters[MeterProgressBar.MeterType.Charge].update_bar(0)
@@ -159,7 +186,7 @@ func physics_control(delta: float):
 		
 		# Get the input direction and handle the movement/deceleration.
 		# As good practice, you should replace UI actions with custom gameplay acations.
-		# ^ why haven't you changed this?
+		# ^ why haven't you changed this? (from zmopd)
 		var input_dir := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
 		move_vel = (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 		if move_vel && !(Input.is_action_pressed("ui_accept") && is_on_floor() && ready_to_jump):
