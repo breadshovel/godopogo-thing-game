@@ -23,3 +23,4 @@ func _on_pizzaria_body_entered(body: Node3D) -> void:
 		body.global_position = teleport_pos
 		SignalBus.pizzaria_entered.emit()
 		SignalBus.player_teleport_position = Vector3(global_position.x, global_position.y + 10, global_position.z)
+		queue_free()

@@ -8,6 +8,7 @@ var body_gloposition: Vector3:
 var ran_out_of_time = false
 var pizza_amount = 3
 var egg_shells = 0
+var is_on_floor: bool
 
 #literally just set starting point
 func _ready() -> void:
@@ -19,8 +20,8 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if $"..".game_start:
 		if (controller.health <= 0) or ran_out_of_time:
-			if ran_out_of_time: print("ran_out_of_time was true")
-			if (controller.health <= 0): print("player health was 0")
+			if ran_out_of_time: pass#print("ran_out_of_time was true")
+			if (controller.health <= 0): pass#print("player health was 0")
 			SoundSystem.check_death_sequence(self, $"../CanvasLayer/DeathScreen", delta, $"../InGameTimer".time_left)
 			return
 			
@@ -45,8 +46,8 @@ func manage_starting_health():
 
 func _on_in_game_timer_timeout() -> void:
 	ran_out_of_time = true
-	print("GO HERE")
-	print("timer ran out")
+	#print("GO HERE")
+	#print("timer ran out")
 	
 func heal_based_on_time_left():
 	if $"../enemies".time_left_at_end > 10:
@@ -69,16 +70,16 @@ func extra_health_managment(added_health):
 	else:
 		controller.health += added_health
 		
-	if controller.health > 200: controller.health = 200
+	if controller.health > 200: controller.health = 200 
 	
 func enemy_kill_payout():
-	egg_shells += $"../ComboSystem".eggshells_payout()
+	egg_shells += int($"../ComboSystem".eggshells_payout() * $"../InGameTimer".start_amount / $"../InGameTimer".time_left)
 	if $"../ComboSystem".in_combo:
 		
 		$"../InGameTimer".start($"../InGameTimer".time_left + 1)
 	
 		SignalBus.announce("COMBO " + str($"../ComboSystem".displayed_combo_count) + "\n" + 
-						   "+" + str($"../ComboSystem".eggshells_payout()) + "EGG SHELLS" + "\n" +
+						   "+" + str(egg_shells) + "EGG SHELLS" + "\n" +
 						   "+1 TIME", 1, Vector2(randf_range(-200, 200), randf_range(-100, 300)))
 		
 	

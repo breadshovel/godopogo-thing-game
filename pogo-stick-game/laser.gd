@@ -18,7 +18,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	#go fawrd
 	position += forward_direction * delta * speed
-	print(forward_direction)
+	#print(forward_direction)
 	
 	#increment every frame, after a while, despawn
 	tick += delta

@@ -14,6 +14,7 @@ class Constants:
 		{ "name": "controller", "type": TYPE_OBJECT }
 	])
 	
+	
 	#sound
 	static var TROMBOING: AudioStream = preload("res://Sounds/07 Tromboing.mp3")
 	static var THUNK: AudioStream = preload("res://Sounds/83 Thunk.mp3")
@@ -64,7 +65,6 @@ var inventory = {
 @onready var plr = $".."
 
 func init(hitpoints: int, cs3D: CollisionShape3D):
-	position = Vector3(31.499, 1.477, 0)
 	self.health = hitpoints
 	self.collision_shape = cs3D
 	
@@ -242,6 +242,8 @@ func physics_control(delta: float):
 				recoil_friction /= exp(10 * delta)
 				
 		move_and_slide()
+	
+		$"..".is_on_floor = is_on_floor()
 	
 	else:
 		position.y -= 20 * delta

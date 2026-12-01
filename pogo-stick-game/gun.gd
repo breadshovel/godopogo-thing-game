@@ -26,7 +26,7 @@ var ammo_rounds = {
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	#set_gun("Shotgun") # Replace with function body.
-	print("SHOTS AMOUNT: " + str(shots_amount["Pistol"]))
+	#print("SHOTS AMOUNT: " + str(shots_amount["Pistol"]))
 	SignalBus.reload_completed.connect(finished_reloading)
 
 
