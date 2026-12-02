@@ -9,5 +9,5 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	visible = playerbody.on_high_jump and !playerbody.ground_pound
+	visible = playerbody.on_high_jump and !playerbody.ground_pound and playerbody.velocity.y < 0
 		

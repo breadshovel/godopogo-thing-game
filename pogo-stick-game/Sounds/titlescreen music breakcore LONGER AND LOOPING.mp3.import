@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://kmsnmgqtch1j"
+path="res://.godot/imported/titlescreen music breakcore LONGER AND LOOPING.mp3-2f30a93e835310ad6174cea2732c39c8.mp3str"
+
+[deps]
+
+source_file="res://Sounds/titlescreen music breakcore LONGER AND LOOPING.mp3"
+dest_files=["res://.godot/imported/titlescreen music breakcore LONGER AND LOOPING.mp3-2f30a93e835310ad6174cea2732c39c8.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
