@@ -10,18 +10,22 @@ var pizza_amount = 3
 var egg_shells = 0
 var is_on_floor: bool
 
+signal player_died
+
 #literally just set starting point
 func _ready() -> void:
 	controller = $Body
 	controller.init(manage_starting_health(), $Body/groundpoundcollision/CollisionShape3D)
 	$"../enemies".all_enemies_dead.connect(heal_based_on_time_left)
 	SignalBus.enemy_died.connect(enemy_kill_payout)
+	player_died.emit()
 
 func _process(delta: float) -> void:
 	if $"..".game_start:
 		if (controller.health <= 0) or ran_out_of_time:
 			if ran_out_of_time: pass#print("ran_out_of_time was true")
 			if (controller.health <= 0): pass#print("player health was 0")
+			
 			SoundSystem.check_death_sequence(self, $"../CanvasLayer/DeathScreen", delta, $"../InGameTimer".time_left)
 			return
 			

@@ -4,13 +4,16 @@ var player: AudioStreamPlayer
 var death: AudioStream = preload("res://shepard_tone_20000ms.wav")
 
 func _ready():
-	player = AudioStreamPlayer.new()
-	add_child(player)
+	pass#player = AudioStreamPlayer.new()
+	#add_child(player)
 
 func load_audiostream(path: StringName):
 	return load(path)
 
 func play_audiostream(stream: AudioStream, fromPosition: float = 0.0, pitch_scale: float = 1.0):
+	player = AudioStreamPlayer.new()
+	add_child(player)
+	
 	player.stream = stream
 	player.pitch_scale = pitch_scale
 	player.play(fromPosition)

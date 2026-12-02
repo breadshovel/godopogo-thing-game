@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cc18c7q3sv2nb"
+path="res://.godot/imported/normal gameplay music WITH DRUMS.mp3-9ccc10abfd66216e02cda86eb86c0809.mp3str"
+
+[deps]
+
+source_file="res://Sounds/normal gameplay music WITH DRUMS.mp3"
+dest_files=["res://.godot/imported/normal gameplay music WITH DRUMS.mp3-9ccc10abfd66216e02cda86eb86c0809.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

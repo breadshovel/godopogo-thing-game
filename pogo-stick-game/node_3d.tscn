@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://cowpxpiho4bie" path="res://bushes.gd" id="1_6iypd"]
 [ext_resource type="Script" uid="uid://ctjk1r055yceo" path="res://node_3d.gd" id="1_j3e5s"]
 [ext_resource type="Script" uid="uid://clgpxba0d4svd" path="res://jump_indicator.gd" id="3_a0tk4"]
-[ext_resource type="AudioStream" uid="uid://d2xip2j2d386j" path="res://truman songa l ltruamn - Copy.wav" id="3_nu31w"]
 [ext_resource type="Script" uid="uid://tordqidcvxpd" path="res://world_environment.gd" id="4_pf4ct"]
 [ext_resource type="Texture2D" uid="uid://dgwgba13ktgxy" path="res://360_F_40583023_P4n0Mmo2dWfiuU2oy1AVbP7PytKFPHSf.jpg" id="5_jka67"]
 [ext_resource type="Texture2D" uid="uid://bf32gvghb5t1c" path="res://Textures/player healthbar 2.png" id="7_1q667"]
@@ -67,6 +66,10 @@
 [ext_resource type="PackedScene" uid="uid://dg5t0qado25bd" path="res://pizza.tscn" id="61_m5u2i"]
 [ext_resource type="PackedScene" uid="uid://cjqilab0bie4w" path="res://crate.tscn" id="63_7u8at"]
 [ext_resource type="Script" uid="uid://8uj83bqcqrrs" path="res://die_place.gd" id="64_u85y0"]
+[ext_resource type="AudioStream" uid="uid://dgovgxxl7eqho" path="res://Sounds/normal gameplay music NO DRUMS.ogg" id="67_l74pm"]
+[ext_resource type="Script" uid="uid://rv3okddg6b2" path="res://background_music_a.gd" id="68_l74pm"]
+[ext_resource type="AudioStream" uid="uid://vkbea8x4bj03" path="res://Sounds/titlescreen music breakcore.ogg" id="69_i7r67"]
+[ext_resource type="Script" uid="uid://bkdjemtq7ruuc" path="res://background_music_b.gd" id="70_i7r67"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_nswes"]
 
@@ -192,6 +195,7 @@ func _process(delta: float) -> void:
 
 func _on_start_game_timer_timeout() -> void:
 	game_start = true
+	SignalBus.game_start.emit()
 	#use math to get exponential amount of enemy growth from wave
 	var enemy_spawn_count = ceil(1.5 ** ($\"..\".wave))
 	
@@ -424,11 +428,6 @@ size = Vector3(30, 1, 11)
 
 [node name="Node3D" type="Node3D" unique_id=2115954773]
 script = ExtResource("1_j3e5s")
-
-[node name="BackgroundMusic" type="AudioStreamPlayer" parent="." unique_id=893593339]
-stream = ExtResource("3_nu31w")
-mix_target = 2
-playback_type = 1
 
 [node name="START GAME TIMER" type="Timer" parent="." unique_id=333504621]
 wait_time = 4.0
@@ -831,12 +830,15 @@ layout_mode = 2
 
 [node name="Label2" type="Label" parent="CanvasLayer/Controls/VBoxContainer" unique_id=1951627178]
 layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("8_jsk3o")
 text = "CONTROLS:
 "
 
 [node name="Label" type="Label" parent="CanvasLayer/Controls/VBoxContainer" unique_id=570157988]
 layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("8_jsk3o")
 text = "WASD = movement
 MOUSE = move camera
@@ -844,6 +846,7 @@ SPACE = charge jump
 LEFT CLICK = shoot laser
 CTRL = ground pound
 RIGHT CLICK = eat pizza
+SCROLL WHEEL = change gun
 
 R = lock/unlock mouse
 ESC = pause"
@@ -1162,7 +1165,6 @@ script = ExtResource("22_j3e5s")
 
 [node name="Camera3D" type="Camera3D" parent="Player" unique_id=1290339716]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 25.499142, 1.477, -2.622684e-07)
-visible = false
 current = true
 fov = 119.2
 script = ExtResource("25_5t8nk")
@@ -1633,6 +1635,18 @@ light_color = Color(1, 0, 0, 1)
 area_range = 80.166
 area_attenuation = -0.948
 
+[node name="GameplayMusic" type="Node" parent="." unique_id=1946514684]
+
+[node name="BackgroundMusicA" type="AudioStreamPlayer" parent="GameplayMusic" unique_id=893593339]
+stream = ExtResource("67_l74pm")
+mix_target = 2
+playback_type = 1
+script = ExtResource("68_l74pm")
+
+[node name="BackgroundMusicB" type="AudioStreamPlayer" parent="GameplayMusic" unique_id=209669834]
+stream = ExtResource("69_i7r67")
+script = ExtResource("70_i7r67")
+
 [connection signal="timeout" from="START GAME TIMER" to="." method="_on_start_game_timer_timeout"]
 [connection signal="timeout" from="START GAME TIMER" to="enemies" method="_on_start_game_timer_timeout"]
 [connection signal="timeout" from="START GAME TIMER" to="InGameTimer" method="_on_start_game_timer_timeout"]
@@ -1640,8 +1654,13 @@ area_attenuation = -0.948
 [connection signal="timeout" from="CanvasLayer/GAME START SCREEN/Timer" to="CanvasLayer/GAME START SCREEN" method="_on_timer_timeout"]
 [connection signal="timeout" from="CanvasLayer/PauseScreen/PauseTimer" to="CanvasLayer/PauseScreen" method="_on_pause_timer_timeout"]
 [connection signal="all_enemies_dead" from="enemies" to="InGameTimer" method="_on_enemies_all_enemies_dead"]
-[connection signal="body_entered" from="Player/Body/groundpoundcollision" to="Player/Body" method="_on_area_3d_body_entered"]
+[connection signal="all_enemies_dead" from="enemies" to="GameplayMusic/BackgroundMusicA" method="_on_enemies_all_enemies_dead"]
+[connection signal="all_enemies_dead" from="enemies" to="GameplayMusic/BackgroundMusicB" method="_on_enemies_all_enemies_dead"]
+[connection signal="player_died" from="Player" to="GameplayMusic/BackgroundMusicA" method="_on_player_player_died"]
+[connection signal="player_died" from="Player" to="GameplayMusic/BackgroundMusicB" method="_on_player_player_died"]
+[connection signal="hit_ground" from="Player/Body" to="Player/Camera3D" method="_on_body_hit_ground"]
 [connection signal="body_entered" from="Player/Body/groundpoundcollision" to="Player/Body" method="_on_groundpoundcollision_body_entered"]
+[connection signal="body_entered" from="Player/Body/groundpoundcollision" to="Player/Body" method="_on_area_3d_body_entered"]
 [connection signal="timeout" from="Player/Gun/ReloadTimer" to="Player/Gun" method="_on_reload_timer_timeout"]
 [connection signal="timeout" from="pizzas/PizzaSpawnTimer" to="pizzas" method="_on_pizza_spawn_timer_timeout"]
 [connection signal="timeout" from="InGameTimer" to="Player" method="_on_in_game_timer_timeout"]

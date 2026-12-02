@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://vkbea8x4bj03"
+path="res://.godot/imported/titlescreen music breakcore.ogg-d76868a3d9d840a174b46ccfa7a6f0f0.oggvorbisstr"
+
+[deps]
+
+source_file="res://Sounds/titlescreen music breakcore.ogg"
+dest_files=["res://.godot/imported/titlescreen music breakcore.ogg-d76868a3d9d840a174b46ccfa7a6f0f0.oggvorbisstr"]
+
+[params]
+
+loop=true
+loop_offset=0.0
+bpm=90.0
+beat_count=0
+bar_beats=4

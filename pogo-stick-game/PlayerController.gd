@@ -37,6 +37,9 @@ var collision_shape: CollisionShape3D
 
 var meters: Dictionary[MeterProgressBar.MeterType, MeterProgressBar]
 
+const BITE = preload("res://Sounds/Bite.wav")
+
+
 var ms_captured: bool
 var ground_pound: bool
 var on_high_jump: bool
@@ -56,6 +59,7 @@ var recoil_amount
 
 var in_building := false
 
+signal hit_ground
 
 var inventory = {
 	1: "Pistol",
@@ -130,6 +134,7 @@ func input_update(deltaTime: float):
 		Constants.ON_HJUMP_ENTERED.emit(self)
 	
 	if is_on_floor() && !already_on_ground:
+		$"../Camera3D".set_cam_y(position.y)
 		already_on_ground = true
 		Constants.ON_HJUMP_ENDED.emit(self)
 	
@@ -139,7 +144,7 @@ func input_update(deltaTime: float):
 		
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if (ms_captured) else Input.MOUSE_MODE_VISIBLE
 		
-	if Input.is_action_just_pressed(Constants.GROUND_POUND) && on_high_jump:
+	if Input.is_action_just_pressed(Constants.GROUND_POUND) && on_high_jump and !in_building:
 		ground_pound = true
 		on_high_jump = false
 		SoundSystem.play_audiostream(Constants.THUNK, 0.28)
@@ -223,6 +228,7 @@ func physics_control(delta: float):
 		
 		# if on floor and jump cooldown is on, sets jump cooldown to false and resets jump tihng
 		if is_on_floor():
+			$"../Camera3D".set_cam_y(position.y)
 			if not Input.is_action_pressed("ui_accept"):
 				jump_velocity = Constants.REGULAR_JUMP_VELOCITY
 				ready_to_jump = false
@@ -243,8 +249,6 @@ func physics_control(delta: float):
 				
 		move_and_slide()
 	
-		$"..".is_on_floor = is_on_floor()
-	
 	else:
 		position.y -= 20 * delta
 		
@@ -262,6 +266,7 @@ func pizza_healing():
 	if Input.is_action_just_pressed("heal") and plr.pizza_amount > 0:
 		plr.extra_health_managment(75)
 		plr.pizza_amount -= 1
+		SoundSystem.play_audiostream(BITE, 0, 1)
 
 ##extremely stupid way of fixing it
 #func _ready() -> void:

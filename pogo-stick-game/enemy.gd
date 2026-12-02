@@ -1,6 +1,6 @@
 extends CharacterBody3D
 
-var damage_sound: AudioStream = preload("res://Sounds/Bite.wav")
+var damage_sound: AudioStream = preload("res://Sounds/hitHurt.wav")
 var death_sound: AudioStream = preload("res://universfield-dramatic-death-collapse-352720.mp3")
 
 var SPEED = randf_range(4.5, 23)#5.0

@@ -52,6 +52,9 @@ func _ready():
 		updating_y = true)
 	cam_offset = player.controller.global_transform.affine_inverse() * global_transform
 
+	SignalBus.pizzaria_entered.connect(set_y_building)
+	SignalBus.pizzaria_exited.connect(set_y_ground)
+
 func _process(_d: float):
 	if first_person:
 		to_player_first_person()
@@ -59,9 +62,8 @@ func _process(_d: float):
 		to_player_third_person()
 	print(stored_plr_offset.origin.y)
 	
-	if player.is_on_floor:
-		store_y = player.controller.position.y
-		print(store_y)
+	#if player.is_on_floor:
+	#	set_cam_y()
 
 func _unhandled_input(event: InputEvent):
 	if (updating_view) && (event is InputEventMouseMotion):
@@ -72,3 +74,13 @@ func _unhandled_input(event: InputEvent):
 		var delta = new_pitch - pitch
 		pitch = new_pitch
 		cam_offset = cam_offset.rotated(Vector3.RIGHT, delta)
+
+func set_cam_y(y):
+	store_y = y
+	print(store_y)
+
+func set_y_building():
+	store_y = 26.3411254882813
+	
+func set_y_ground():
+	store_y = 1.57673406600952

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dgovgxxl7eqho"
+path="res://.godot/imported/normal gameplay music NO DRUMS.ogg-bf2037fc3e72f4eb83939c867c3cda94.oggvorbisstr"
+
+[deps]
+
+source_file="res://Sounds/normal gameplay music NO DRUMS.ogg"
+dest_files=["res://.godot/imported/normal gameplay music NO DRUMS.ogg-bf2037fc3e72f4eb83939c867c3cda94.oggvorbisstr"]
+
+[params]
+
+loop=true
+loop_offset=0.0
+bpm=90.0
+beat_count=0
+bar_beats=4
