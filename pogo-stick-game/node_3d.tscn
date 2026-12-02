@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://cowpxpiho4bie" path="res://bushes.gd" id="1_6iypd"]
 [ext_resource type="Script" uid="uid://ctjk1r055yceo" path="res://node_3d.gd" id="1_j3e5s"]
 [ext_resource type="Script" uid="uid://clgpxba0d4svd" path="res://jump_indicator.gd" id="3_a0tk4"]
-[ext_resource type="AudioStream" uid="uid://d2xip2j2d386j" path="res://truman songa l ltruamn - Copy.wav" id="3_nu31w"]
 [ext_resource type="Script" uid="uid://tordqidcvxpd" path="res://world_environment.gd" id="4_pf4ct"]
 [ext_resource type="Texture2D" uid="uid://dgwgba13ktgxy" path="res://360_F_40583023_P4n0Mmo2dWfiuU2oy1AVbP7PytKFPHSf.jpg" id="5_jka67"]
 [ext_resource type="Texture2D" uid="uid://bf32gvghb5t1c" path="res://Textures/player healthbar 2.png" id="7_1q667"]
@@ -54,7 +53,9 @@
 [ext_resource type="Texture2D" uid="uid://mva1upksq7cu" path="res://purpl;e.png" id="36_vmvb8"]
 [ext_resource type="Script" uid="uid://btc4aovf68mfu" path="res://room_2.gd" id="40_pf4ct"]
 [ext_resource type="Script" uid="uid://h3ldxhqca7fb" path="res://area_3d.gd" id="42_5w2ad"]
+[ext_resource type="Texture2D" uid="uid://dp7st7kvds7a7" path="res://Textures/press control.png" id="42_v3d5c"]
 [ext_resource type="Script" uid="uid://bpe2k5i5g37y" path="res://ammo_debug.gd" id="42_ykyjb"]
+[ext_resource type="Script" uid="uid://26ibfh48y4d3" path="res://ground_pound_signifier.gd" id="43_5xjb2"]
 [ext_resource type="Script" uid="uid://cd5rp2jr25bxm" path="res://gun.gd" id="43_sivbr"]
 [ext_resource type="Script" uid="uid://dvrrvu4c27mg8" path="res://rounds_debug.gd" id="44_4yprr"]
 [ext_resource type="Script" uid="uid://inxct8bx6tks" path="res://combo_system.gd" id="46_wwdad"]
@@ -64,6 +65,11 @@
 [ext_resource type="PackedScene" uid="uid://disajumbkcjq8" path="res://reload_timer.tscn" id="51_dvobo"]
 [ext_resource type="PackedScene" uid="uid://dg5t0qado25bd" path="res://pizza.tscn" id="61_m5u2i"]
 [ext_resource type="PackedScene" uid="uid://cjqilab0bie4w" path="res://crate.tscn" id="63_7u8at"]
+[ext_resource type="Script" uid="uid://8uj83bqcqrrs" path="res://die_place.gd" id="64_u85y0"]
+[ext_resource type="AudioStream" uid="uid://dgovgxxl7eqho" path="res://Sounds/normal gameplay music NO DRUMS.ogg" id="67_l74pm"]
+[ext_resource type="Script" uid="uid://rv3okddg6b2" path="res://background_music_a.gd" id="68_l74pm"]
+[ext_resource type="AudioStream" uid="uid://vkbea8x4bj03" path="res://Sounds/titlescreen music breakcore.ogg" id="69_i7r67"]
+[ext_resource type="Script" uid="uid://bkdjemtq7ruuc" path="res://background_music_b.gd" id="70_i7r67"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_nswes"]
 
@@ -178,7 +184,7 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	enemy_amount = get_child_count()
-	print(enemy_amount)
+	#print(enemy_amount)
 	if enemy_amount == 0 and game_start:
 		next_wave()
 	#print(enemy_amount)
@@ -189,6 +195,7 @@ func _process(delta: float) -> void:
 
 func _on_start_game_timer_timeout() -> void:
 	game_start = true
+	SignalBus.game_start.emit()
 	#use math to get exponential amount of enemy growth from wave
 	var enemy_spawn_count = ceil(1.5 ** ($\"..\".wave))
 	
@@ -366,6 +373,18 @@ data = PackedVector3Array(-2.955649, -4.80792, -4.0575814, -2.955649, -1.5837159
 [sub_resource type="BoxShape3D" id="BoxShape3D_onfq4"]
 size = Vector3(1, 2.5, 2)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_hbmba"]
+size = Vector3(30, 1, 11)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7u8at"]
+albedo_color = Color(1, 0, 0, 1)
+emission_enabled = true
+emission = Color(0, 1, 0.89999986, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7u8at"]
+material = SubResource("StandardMaterial3D_7u8at")
+size = Vector3(30, 1, 11)
+
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_4yprr"]
 load_path = "res://.godot/imported/watercolor-hand-painted-stone-texture_1100-70.png-d69e9364e607f48c98e34c7a769214ff.s3tc.ctex"
 
@@ -403,13 +422,12 @@ albedo_texture = ExtResource("8_4arys")
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_gvloe"]
 data = PackedVector3Array(-2.955649, -4.80792, -4.0575814, -2.955649, -1.5837159, -2.123011, -2.955649, -4.80792, -2.123011, -2.955649, -4.80792, -4.0575814, -2.955649, -4.80792, -2.123011, 2.9187684, -4.80792, -4.0575814, -2.955649, -4.80792, -4.0575814, 2.9187684, -4.80792, -4.0575814, -2.955649, -1.5837159, -4.0575814, -2.955649, -4.80792, -4.0575814, -2.955649, -1.5837159, -4.0575814, -2.955649, -1.5837159, -2.123011, 2.9187684, -4.80792, -4.0575814, -2.955649, -4.80792, -2.123011, 2.9187684, -4.80792, -2.123011, 2.9187684, -4.80792, -4.0575814, 2.9187684, -4.80792, -2.123011, 2.9187684, -1.5837159, -4.0575814, 2.9187684, -4.80792, -4.0575814, 2.9187684, -1.5837159, -4.0575814, -2.955649, -1.5837159, -4.0575814, 2.9187684, -1.5837159, -4.0575814, 2.9187684, -4.80792, -2.123011, 2.9187684, -1.5837159, -2.123011, 2.9187684, -4.0218186, -1.252316, 2.9187684, -4.0218186, 8.7476845, 2.9187684, -1.5837159, -1.252316, -2.955649, -1.5837159, -4.0575814, 2.9187684, -1.5837159, -2.123011, -2.955649, -1.5837159, -2.123011, -2.955649, -1.5837159, -4.0575814, 2.9187684, -1.5837159, -4.0575814, 2.9187684, -1.5837159, -2.123011, -2.1289349, -1.5837159, -0.23567057, -1.3379364, -1.5837159, -0.23567057, -1.3379364, -1.5837159, 1.6791801, -2.1289349, -1.5837159, -0.23567057, -1.3379364, -1.5837159, 1.6791801, -2.1289349, -1.5837159, 1.6791801, -1.3379364, -1.5837159, -1.252316, 2.9187684, -1.5837159, 8.7476845, -1.3379364, -1.5837159, -0.23567057, -1.3379364, -1.5837159, -0.23567057, 2.9187684, -1.5837159, 8.7476845, -1.3379364, -1.5837159, 1.6791801, 2.9187684, -1.5837159, -1.252316, 2.9187684, -1.5837159, 8.7476845, -1.3379364, -1.5837159, -1.252316, 2.9187684, -1.5837159, -1.252316, 2.9187684, -4.0218186, 8.7476845, 2.9187684, -1.5837159, 8.7476845, -2.955649, -4.80792, 11.55295, -2.955649, -4.80792, 9.61838, -2.955649, -1.5837159, 11.55295, -2.955649, -4.80792, 11.55295, 2.9187684, -4.80792, 9.61838, -2.955649, -4.80792, 9.61838, -2.955649, -1.5837159, 11.55295, -2.955649, -4.80792, 9.61838, -2.955649, -1.5837159, 9.61838, -2.955649, -4.80792, 11.55295, -2.955649, -1.5837159, 11.55295, 2.9187684, -1.5837159, 11.55295, -2.955649, -4.80792, 11.55295, 2.9187684, -4.80792, 11.55295, 2.9187684, -4.80792, 9.61838, 2.9187684, -4.80792, 11.55295, 2.9187684, -1.5837159, 9.61838, 2.9187684, -4.80792, 9.61838, -2.955649, -4.80792, 11.55295, 2.9187684, -1.5837159, 11.55295, 2.9187684, -4.80792, 11.55295, 2.9187684, -4.80792, 11.55295, 2.9187684, -1.5837159, 11.55295, 2.9187684, -1.5837159, 9.61838, 2.9187684, -1.5837159, 8.7476845, -1.3379364, -1.5837159, 8.7476845, -1.3379364, -1.5837159, 1.6791801, -2.955649, -1.5837159, 11.55295, -2.955649, -1.5837159, 9.61838, 2.9187684, -1.5837159, 11.55295, 2.9187684, -1.5837159, 11.55295, -2.955649, -1.5837159, 9.61838, 2.9187684, -1.5837159, 9.61838, -3.2374563, -4.8925138, -2.123011, -2.955649, -4.80792, -2.123011, -2.955649, -1.5837159, -2.123011, -3.2374563, -4.8925138, -2.123011, 2.9187684, -4.80792, -2.123011, -2.955649, -4.80792, -2.123011, -3.2374563, -4.8925138, -2.123011, -2.955649, -1.5837159, -2.123011, -3.2374563, 6.8488774, -2.123011, -3.2374563, -4.8925138, -2.123011, 22.382584, -4.8925138, -2.123011, 2.9187684, -4.80792, -2.123011, 22.382584, -4.8925138, -2.123011, 2.9187684, -1.5837159, -2.123011, 2.9187684, -4.80792, -2.123011, -3.2374563, 6.8488774, -2.123011, 2.9187684, -1.5837159, -2.123011, 22.382584, -4.8925138, -2.123011, -3.2374563, -4.8925138, 9.61838, -2.955649, -4.80792, 9.61838, 2.9187684, -4.80792, 9.61838, -3.2374563, -4.8925138, -2.123011, -3.2374563, 6.8488774, 9.61838, -3.2374563, -4.8925138, 9.61838, -3.2374563, -4.8925138, 9.61838, -3.2374563, 6.8488774, 9.61838, -2.955649, -4.80792, 9.61838, -3.2374563, 6.8488774, 9.61838, -2.955649, -1.5837159, 9.61838, -2.955649, -4.80792, 9.61838, -3.2374563, -4.8925138, -2.123011, -3.2374563, -4.8925138, 9.61838, 22.382584, -4.8925138, 9.61838, -3.2374563, -4.8925138, 9.61838, 2.9187684, -4.80792, 9.61838, 22.382584, -4.8925138, 9.61838, 22.382584, -4.8925138, 9.61838, 2.9187684, -4.80792, 9.61838, 2.9187684, -1.5837159, 9.61838, -3.2374563, 6.8488774, -2.123011, -2.955649, -1.5837159, -2.123011, 2.9187684, -1.5837159, -2.123011, -3.2374563, -4.8925138, -2.123011, -3.2374563, 6.8488774, -2.123011, -3.2374563, 6.8488774, 9.61838, -3.2374563, 6.8488774, -2.123011, 22.382584, 6.8488774, -2.123011, -3.2374563, 6.8488774, 9.61838, -3.2374563, 6.8488774, 9.61838, 2.9187684, -1.5837159, 9.61838, -2.955649, -1.5837159, 9.61838, -3.2374563, 6.8488774, 9.61838, 22.382584, 6.8488774, 9.61838, 2.9187684, -1.5837159, 9.61838, -3.2374563, -4.8925138, -2.123011, 22.382584, -4.8925138, 9.61838, 22.382584, -4.8925138, -2.123011, 22.382584, -4.8925138, -2.123011, 22.382584, -4.8925138, 9.61838, 22.382584, 1.4610202, -2.123011, 22.382584, -4.8925138, -2.123011, 22.382584, 1.4610202, -2.123011, 22.299744, 1.4610202, -2.123011, 22.382584, -4.8925138, 9.61838, 2.9187684, -1.5837159, 9.61838, 22.299744, 1.4610202, 9.61838, 22.382584, -4.8925138, 9.61838, 22.382584, 1.4610202, 9.61838, 22.382584, 1.4610202, -2.123011, 22.382584, -4.8925138, 9.61838, 22.299744, 1.4610202, 9.61838, 22.382584, 1.4610202, 9.61838, -3.2374563, 6.8488774, -2.123011, 22.382584, -4.8925138, -2.123011, 22.299744, 1.4610202, -2.123011, -3.2374563, 6.8488774, -2.123011, 22.299744, 1.4610202, -2.123011, 22.299744, 6.3833437, -2.123011, -3.2374563, 6.8488774, -2.123011, 22.299744, 6.3833437, -2.123011, 22.382584, 6.8488774, -2.123011, 22.382584, 1.9453043, -1.2509494, 22.382584, 5.9594555, -1.2509494, 22.382584, 1.8040512, -1.411334, 22.382584, 1.9453043, -1.2509494, 22.382584, 1.8040512, -1.411334, 22.382584, 1.8040512, 8.906711, 22.382584, 5.9594555, -1.2509494, 22.382584, 5.9963346, -1.411334, 22.382584, 1.8040512, -1.411334, 22.382584, 6.8488774, -2.123011, 22.299744, 6.3833437, -2.123011, 22.382584, 6.3833437, -2.123011, 22.382584, 6.8488774, -2.123011, 22.382584, 6.3833437, -2.123011, 22.382584, 6.3833437, 9.61838, 22.382584, 5.9594555, -1.2509494, 22.382584, 5.9594555, 8.746319, 22.382584, 5.9963346, -1.411334, 22.299744, 6.3833437, 9.61838, 22.299744, 1.4610202, 9.61838, 2.9187684, -1.5837159, 9.61838, 22.382584, 6.8488774, 9.61838, 22.299744, 6.3833437, 9.61838, 2.9187684, -1.5837159, 9.61838, -3.2374563, 6.8488774, 9.61838, 22.382584, 6.8488774, -2.123011, 22.382584, 6.8488774, 9.61838, 22.382584, 1.9453043, -1.2509494, 22.382584, 1.8040512, 8.906711, 22.382584, 1.9453043, 8.746319, 22.382584, 1.9453043, 8.746319, 22.382584, 1.8040512, 8.906711, 22.382584, 5.9963346, 8.906711, 22.382584, 5.9594555, 8.746319, 22.382584, 5.9963346, 8.906711, 22.382584, 5.9963346, -1.411334, 22.382584, 6.8488774, -2.123011, 22.382584, 6.3833437, 9.61838, 22.382584, 6.8488774, 9.61838, 22.382584, 1.9453043, 8.746319, 22.382584, 5.9963346, 8.906711, 22.382584, 5.9594555, 8.746319, 22.382584, 6.8488774, 9.61838, 22.382584, 6.3833437, 9.61838, 22.299744, 6.3833437, 9.61838, -1.3379364, 1.0560939, -0.23567057, -1.3379364, -1.5837159, -0.23567057, -2.1289349, -1.5837159, -0.23567057, -2.1289349, 1.0560939, -0.23567057, -1.3379364, 1.0560939, -0.23567057, -2.1289349, -1.5837159, -0.23567057, -2.1289349, 1.0560939, -0.23567057, -2.1289349, -1.5837159, -0.23567057, -2.1289349, -1.5837159, 1.6791801, -2.1289349, 1.0560939, 1.6791801, -2.1289349, -1.5837159, 1.6791801, -1.3379364, -1.5837159, 1.6791801, -2.1289349, 1.0560939, -0.23567057, -2.1289349, -1.5837159, 1.6791801, -2.1289349, 1.0560939, 1.6791801, -2.1289349, 1.0560939, 1.6791801, -1.3379364, -1.5837159, 1.6791801, -1.3379364, 1.0560939, 1.6791801, -2.1289349, 1.0560939, -0.23567057, -2.1289349, 1.0560939, 1.6791801, -1.3379364, 1.0560939, -0.23567057, -1.3379364, 1.0560939, -0.23567057, -2.1289349, 1.0560939, 1.6791801, -1.3379364, 1.0560939, 1.6791801, -1.3379364, 5.9781823, -1.252316, -1.3379364, -1.5837159, -1.252316, -1.3379364, -1.5837159, -0.23567057, -1.3379364, 5.9781823, -1.252316, 2.9187684, -1.5837159, -1.252316, -1.3379364, -1.5837159, -1.252316, 20.483063, -4.0218186, -1.252316, 2.9187684, -4.0218186, -1.252316, 2.9187684, -1.5837159, -1.252316, -1.3379364, 5.9781823, -1.252316, 20.483063, -4.0218186, -1.252316, 2.9187684, -1.5837159, -1.252316, -1.3379364, 1.0560939, 1.6791801, -1.3379364, -1.5837159, 1.6791801, -1.3379364, -1.5837159, 8.7476845, -1.3379364, 5.9781823, 8.7476845, -1.3379364, -1.5837159, 8.7476845, 2.9187684, -1.5837159, 8.7476845, 20.483063, -4.0218186, 8.7476845, 2.9187684, -4.0218186, 8.7476845, 2.9187684, -4.0218186, -1.252316, 20.483063, 5.9781823, 8.7476845, 2.9187684, -1.5837159, 8.7476845, 2.9187684, -4.0218186, 8.7476845, -1.3379364, 1.0560939, -0.23567057, -1.3379364, 5.9781823, -1.252316, -1.3379364, -1.5837159, -0.23567057, -1.3379364, 1.0560939, -0.23567057, -1.3379364, 1.0560939, 1.6791801, -1.3379364, 5.9781823, -1.252316, -1.3379364, 1.0560939, 1.6791801, -1.3379364, 5.9781823, 8.7476845, -1.3379364, 5.9781823, -1.252316, -1.3379364, 5.9781823, -1.252316, 20.483063, 5.9781823, -1.252316, 20.483063, -4.0218186, -1.252316, -1.3379364, 5.9781823, -1.252316, -1.3379364, 5.9781823, 8.7476845, 20.483063, 5.9781823, -1.252316, -1.3379364, 1.0560939, 1.6791801, -1.3379364, -1.5837159, 8.7476845, -1.3379364, 5.9781823, 8.7476845, -1.3379364, 5.9781823, 8.7476845, 2.9187684, -1.5837159, 8.7476845, 20.483063, 5.9781823, 8.7476845, -1.3379364, 5.9781823, 8.7476845, 20.483063, 5.9781823, 8.7476845, 20.483063, 5.9781823, -1.252316, 20.483063, -4.0218186, -1.252316, 20.483063, -4.0218186, 8.7476845, 2.9187684, -4.0218186, -1.252316, 20.483063, -4.0218186, -1.252316, 20.483063, 1.9453043, -1.2509494, 20.483063, -4.0218186, 8.7476845, 20.483063, -4.0218186, 8.7476845, 20.483063, 1.9453043, -1.2509494, 20.483063, 1.9453043, 8.746319, 20.483063, -4.0218186, 8.7476845, 20.483063, 5.9781823, 8.7476845, 2.9187684, -4.0218186, 8.7476845, 20.483063, -4.0218186, -1.252316, 20.483063, 5.9781823, -1.252316, 20.483063, 1.9453043, -1.2509494, 20.483063, 1.9453043, -1.2509494, 20.483063, 5.9781823, -1.252316, 20.483063, 5.9594555, -1.2509494, 20.483063, 5.9594555, -1.2509494, 20.483063, 5.9781823, -1.252316, 20.483063, 5.9594555, 8.746319, 20.483063, -4.0218186, 8.7476845, 20.483063, 1.9453043, 8.746319, 20.483063, 5.9781823, 8.7476845, 20.483063, 5.9781823, -1.252316, 20.483063, 5.9781823, 8.7476845, 20.483063, 5.9594555, 8.746319, 20.483063, 1.9453043, 8.746319, 20.483063, 5.9594555, 8.746319, 20.483063, 5.9781823, 8.7476845, 20.483063, 1.9453043, -1.2509494, 20.483063, 5.9594555, -1.2509494, 22.382584, 1.9453043, -1.2509494, 20.483063, 5.9594555, -1.2509494, 20.483063, 5.9594555, 8.746319, 22.382584, 5.9594555, -1.2509494, 20.483063, 1.9453043, -1.2509494, 22.382584, 1.9453043, -1.2509494, 22.382584, 1.9453043, 8.746319, 22.382584, 1.9453043, -1.2509494, 20.483063, 5.9594555, -1.2509494, 22.382584, 5.9594555, -1.2509494, 20.483063, 1.9453043, -1.2509494, 22.382584, 1.9453043, 8.746319, 20.483063, 1.9453043, 8.746319, 20.483063, 1.9453043, 8.746319, 22.382584, 5.9594555, 8.746319, 20.483063, 5.9594555, 8.746319, 20.483063, 1.9453043, 8.746319, 22.382584, 1.9453043, 8.746319, 22.382584, 5.9594555, 8.746319, 22.382584, 5.9594555, -1.2509494, 20.483063, 5.9594555, 8.746319, 22.382584, 5.9594555, 8.746319, 22.299744, 1.4610202, -2.309721, 22.299744, 1.4610202, -2.123011, 22.382584, 1.4610202, -2.123011, 22.299744, 1.4610202, -2.309721, 22.299744, 6.3833437, -2.123011, 22.299744, 1.4610202, -2.123011, 22.299744, 1.4610202, -2.309721, 29.741379, 1.4610202, -2.309721, 22.299744, 6.3833437, -2.309721, 22.299744, 1.4610202, -2.309721, 22.382584, 1.4610202, -2.123011, 29.741379, 1.4610202, 9.805098, 22.299744, 1.4610202, -2.309721, 29.741379, 1.4610202, 9.805098, 29.741379, 1.4610202, -2.309721, 29.741379, 1.4610202, -2.309721, 29.741379, 1.4610202, 9.805098, 29.741379, 6.3833437, -2.309721, 22.299744, 1.4610202, -2.309721, 22.299744, 6.3833437, -2.309721, 22.299744, 6.3833437, -2.123011, 22.299744, 6.3833437, -2.309721, 22.382584, 6.3833437, -2.123011, 22.299744, 6.3833437, -2.123011, 22.299744, 6.3833437, -2.309721, 29.741379, 6.3833437, -2.309721, 22.382584, 6.3833437, -2.123011, 29.741379, 1.4610202, -2.309721, 29.741379, 6.3833437, -2.309721, 22.299744, 6.3833437, -2.309721, 29.741379, 6.3833437, -2.309721, 22.382584, 6.3833437, 9.61838, 22.382584, 6.3833437, -2.123011, 29.741379, 1.4610202, 9.805098, 22.382584, 1.4610202, -2.123011, 22.382584, 1.4610202, 9.61838, 22.299744, 1.4610202, 9.805098, 22.382584, 1.4610202, 9.61838, 22.299744, 1.4610202, 9.61838, 22.299744, 1.4610202, 9.805098, 29.741379, 1.4610202, 9.805098, 22.382584, 1.4610202, 9.61838, 22.299744, 1.4610202, 9.805098, 22.299744, 1.4610202, 9.61838, 22.299744, 6.3833437, 9.805098, 22.299744, 1.4610202, 9.805098, 29.741379, 6.3833437, 9.805098, 29.741379, 1.4610202, 9.805098, 29.741379, 6.3833437, -2.309721, 22.299744, 6.3833437, 9.805098, 22.382584, 6.3833437, 9.61838, 29.741379, 6.3833437, -2.309721, 29.741379, 1.4610202, 9.805098, 29.741379, 6.3833437, 9.805098, 29.741379, 6.3833437, -2.309721, 29.741379, 6.3833437, 9.805098, 22.299744, 6.3833437, 9.805098, 22.299744, 6.3833437, 9.805098, 22.299744, 1.4610202, 9.61838, 22.299744, 6.3833437, 9.61838, 22.299744, 1.4610202, 9.805098, 22.299744, 6.3833437, 9.805098, 29.741379, 6.3833437, 9.805098, 22.299744, 6.3833437, 9.805098, 22.299744, 6.3833437, 9.61838, 22.382584, 6.3833437, 9.61838, 28.09323, 1.805598, 6.416521, 28.758057, 1.805598, 6.416521, 28.758057, 1.805598, 8.341604, 28.09323, 1.805598, 6.416521, 28.09323, 4.4695272, 6.416521, 28.758057, 1.805598, 6.416521, 28.758057, 1.805598, 6.416521, 28.758057, 4.4695272, 6.416521, 28.758057, 1.805598, 8.341604, 28.758057, 1.805598, 6.416521, 28.09323, 4.4695272, 6.416521, 28.758057, 4.4695272, 6.416521, 28.09323, 1.805598, 6.416521, 28.758057, 1.805598, 8.341604, 28.09323, 1.805598, 8.341604, 28.09323, 1.805598, 8.341604, 28.758057, 1.805598, 8.341604, 28.758057, 4.4695272, 8.341604, 28.09323, 1.805598, 8.341604, 28.758057, 4.4695272, 8.341604, 28.09323, 4.4695272, 8.341604, 28.758057, 1.805598, 8.341604, 28.758057, 4.4695272, 6.416521, 28.758057, 4.4695272, 8.341604, 28.09323, 4.4695272, 6.416521, 28.09323, 4.4695272, 8.341604, 28.758057, 4.4695272, 6.416521, 28.758057, 4.4695272, 6.416521, 28.09323, 4.4695272, 8.341604, 28.758057, 4.4695272, 8.341604, 28.09323, 1.8040512, -1.411334, 22.382584, 1.8040512, -1.411334, 28.09323, 5.9963346, -1.411334, 28.09323, 1.8040512, -1.411334, 22.382584, 1.8040512, 8.906711, 22.382584, 1.8040512, -1.411334, 28.09323, 5.9963346, -1.411334, 22.382584, 1.8040512, -1.411334, 22.382584, 5.9963346, -1.411334, 28.09323, 1.8040512, -1.411334, 28.09323, 5.9963346, -1.411334, 28.09323, 4.4695272, 6.416521, 28.09323, 5.9963346, -1.411334, 22.382584, 5.9963346, -1.411334, 28.09323, 5.9963346, 8.906711, 28.09323, 1.8040512, -1.411334, 28.09323, 1.8040512, 8.906711, 22.382584, 1.8040512, 8.906711, 28.09323, 1.8040512, -1.411334, 28.09323, 1.805598, 6.416521, 28.09323, 1.805598, 8.341604, 28.09323, 1.8040512, -1.411334, 28.09323, 1.805598, 8.341604, 28.09323, 1.8040512, 8.906711, 28.09323, 1.8040512, -1.411334, 28.09323, 4.4695272, 6.416521, 28.09323, 1.805598, 6.416521, 28.09323, 1.8040512, 8.906711, 22.382584, 5.9963346, 8.906711, 22.382584, 1.8040512, 8.906711, 28.09323, 1.805598, 8.341604, 28.09323, 4.4695272, 8.341604, 28.09323, 1.8040512, 8.906711, 28.09323, 5.9963346, 8.906711, 22.382584, 5.9963346, -1.411334, 22.382584, 5.9963346, 8.906711, 28.09323, 5.9963346, -1.411334, 28.09323, 5.9963346, 8.906711, 28.09323, 4.4695272, 6.416521, 28.09323, 1.8040512, 8.906711, 28.09323, 5.9963346, 8.906711, 22.382584, 5.9963346, 8.906711, 28.09323, 1.8040512, 8.906711, 28.09323, 4.4695272, 8.341604, 28.09323, 5.9963346, 8.906711, 28.09323, 4.4695272, 6.416521, 28.09323, 5.9963346, 8.906711, 28.09323, 4.4695272, 8.341604)
 
+[sub_resource type="BoxMesh" id="BoxMesh_hbmba"]
+material = SubResource("StandardMaterial3D_7u8at")
+size = Vector3(30, 1, 11)
+
 [node name="Node3D" type="Node3D" unique_id=2115954773]
 script = ExtResource("1_j3e5s")
-
-[node name="BackgroundMusic" type="AudioStreamPlayer" parent="." unique_id=893593339]
-stream = ExtResource("3_nu31w")
-mix_target = 2
-playback_type = 1
 
 [node name="START GAME TIMER" type="Timer" parent="." unique_id=333504621]
 wait_time = 4.0
@@ -801,27 +819,35 @@ hotbar_item = 2
 
 [node name="Controls" type="HBoxContainer" parent="CanvasLayer" unique_id=1883429521]
 visible = false
-z_index = 1
-offset_right = 275.0
-offset_bottom = 52.0
+z_index = 4
+offset_left = 369.0
+offset_top = 50.0
+offset_right = 644.0
+offset_bottom = 345.0
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Controls" unique_id=1021987433]
 layout_mode = 2
 
 [node name="Label2" type="Label" parent="CanvasLayer/Controls/VBoxContainer" unique_id=1951627178]
 layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("8_jsk3o")
 text = "CONTROLS:
 "
 
 [node name="Label" type="Label" parent="CanvasLayer/Controls/VBoxContainer" unique_id=570157988]
 layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("8_jsk3o")
 text = "WASD = movement
-SPACE = charge jump
 MOUSE = move camera
+SPACE = charge jump
 LEFT CLICK = shoot laser
 CTRL = ground pound
+RIGHT CLICK = eat pizza
+SCROLL WHEEL = change gun
+
 R = lock/unlock mouse
 ESC = pause"
 
@@ -1001,6 +1027,7 @@ autostart = true
 [node name="PauseScreen" type="Sprite2D" parent="CanvasLayer" unique_id=274115096]
 process_mode = 3
 visible = false
+z_index = 2
 texture_filter = 1
 position = Vector2(279, 143)
 scale = Vector2(1.9411112, 1.9411112)
@@ -1059,9 +1086,45 @@ position = Vector2(45, -48)
 scale = Vector2(0.5723526, 0.5723526)
 texture = ExtResource("24_2mu51")
 
-[node name="PizzaAmount" type="Label" parent="CanvasLayer" unique_id=858518015]
+[node name="EggShells" type="Control" parent="CanvasLayer" unique_id=2009321007]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 106.00001
+offset_top = 80.00001
+offset_right = 146.0
+offset_bottom = 120.00001
+
+[node name="EggshellsAmount" type="Label" parent="CanvasLayer/EggShells" unique_id=292621750]
 z_index = 1
 texture_filter = 1
+layout_mode = 0
+offset_right = 39.999992
+offset_bottom = 24.0
+scale = Vector2(1.6581941, 3.3563783)
+theme_override_fonts/font = ExtResource("8_jsk3o")
+text = "1"
+script = ExtResource("33_wwdad")
+
+[node name="EggshellsLabel" type="Sprite2D" parent="CanvasLayer/EggShells" unique_id=1272911107]
+z_index = -1
+texture_filter = 1
+position = Vector2(-20, 19.999992)
+scale = Vector2(0.1439462, 0.22134328)
+texture = ExtResource("33_8kg7c")
+
+[node name="AnnouncementSystem" type="Node" parent="CanvasLayer" unique_id=236089977]
+script = ExtResource("34_ykyjb")
+
+[node name="Pizza" type="Control" parent="CanvasLayer" unique_id=736882444]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="PizzaAmount" type="Label" parent="CanvasLayer/Pizza" unique_id=858518015]
+z_index = 1
+texture_filter = 1
+layout_mode = 0
 offset_left = 824.5
 offset_top = 254.0
 offset_right = 864.5
@@ -1071,38 +1134,25 @@ theme_override_fonts/font = ExtResource("12_imku0")
 theme_override_font_sizes/font_size = 32
 text = "1"
 
-[node name="PizzaContainer" type="Sprite2D" parent="CanvasLayer" unique_id=1543393665]
+[node name="PizzaContainer" type="Sprite2D" parent="CanvasLayer/Pizza" unique_id=1543393665]
 texture_filter = 1
 position = Vector2(794.5, 249)
 texture = ExtResource("30_dsgk7")
 script = ExtResource("31_72tv7")
 
-[node name="PizzasLabel" type="Sprite2D" parent="CanvasLayer" unique_id=322088384]
+[node name="PizzasLabel" type="Sprite2D" parent="CanvasLayer/Pizza" unique_id=322088384]
 texture_filter = 1
 position = Vector2(816, 189)
 scale = Vector2(0.18751103, 0.18751103)
 texture = ExtResource("32_x6a8j")
 
-[node name="EggshellsAmount" type="Label" parent="CanvasLayer" unique_id=292621750]
-z_index = 1
+[node name="GroundPoundSignifier" type="Sprite2D" parent="CanvasLayer" unique_id=561782433]
+z_index = 3
 texture_filter = 1
-offset_left = 106.00001
-offset_top = 80.00001
-offset_right = 146.0
-offset_bottom = 104.00001
-scale = Vector2(1.6581941, 3.3563783)
-theme_override_fonts/font = ExtResource("8_jsk3o")
-text = "1"
-script = ExtResource("33_wwdad")
-
-[node name="EggshellsLabel" type="Sprite2D" parent="CanvasLayer" unique_id=1272911107]
-texture_filter = 1
-position = Vector2(86.00001, 100)
-scale = Vector2(0.1439462, 0.22134328)
-texture = ExtResource("33_8kg7c")
-
-[node name="AnnouncementSystem" type="Node" parent="CanvasLayer" unique_id=236089977]
-script = ExtResource("34_ykyjb")
+position = Vector2(249.99998, 179)
+scale = Vector2(0.200625, 0.20555557)
+texture = ExtResource("42_v3d5c")
+script = ExtResource("43_5xjb2")
 
 [node name="enemies" type="Node" parent="." unique_id=1690222008]
 script = SubResource("GDScript_5t8nk")
@@ -1112,6 +1162,12 @@ script = ExtResource("15_3v7ru")
 
 [node name="Player" type="Node3D" parent="." unique_id=1517487422]
 script = ExtResource("22_j3e5s")
+
+[node name="Camera3D" type="Camera3D" parent="Player" unique_id=1290339716]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 25.499142, 1.477, -2.622684e-07)
+current = true
+fov = 119.2
+script = ExtResource("25_5t8nk")
 
 [node name="Body" type="CharacterBody3D" parent="Player" unique_id=1438843858]
 transform = Transform3D(-4.3711385e-08, 0, -0.99999994, 0, 1, 0, 0.99999994, 0, -4.3711385e-08, 31.499, 1.477, 0)
@@ -1180,13 +1236,6 @@ transform = Transform3D(4.9665465, 0, -1.4210855e-14, 0, -0.008329882, 0, 1.4210
 mesh = SubResource("CylinderMesh_a0tk4")
 script = ExtResource("3_a0tk4")
 
-[node name="Camera3D" type="Camera3D" parent="Player" unique_id=1290339716]
-transform = Transform3D(-4.371139e-08, 0, -0.9999999, 0, 0.9999999, 0, 1, 0, -4.3711385e-08, 25.499142, 1.477, -2.622684e-07)
-visible = false
-current = true
-fov = 119.2
-script = ExtResource("25_5t8nk")
-
 [node name="Gun" type="Node3D" parent="Player" unique_id=887927389]
 script = ExtResource("43_sivbr")
 
@@ -1209,9 +1258,6 @@ theme_override_font_sizes/font_size = 32
 script = ExtResource("44_4yprr")
 
 [node name="ReloadTimer" parent="Player/Gun" unique_id=53269904 instance=ExtResource("51_dvobo")]
-
-[node name="Player_Body_CameraPivot#PizzaSlice" parent="." unique_id=539387127 instance=ExtResource("35_qpkl4")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -11.445277, 4093.4207, 20.664984)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=476251150]
 
@@ -1456,6 +1502,25 @@ script = ExtResource("42_5w2ad")
 transform = Transform3D(1, 0, 0, 0, 1.098, 0, 0, 0, 1, -2.1534042, -0.29187965, 0.7301407)
 shape = SubResource("BoxShape3D_onfq4")
 
+[node name="die place" type="Area3D" parent="Room2" unique_id=181360801]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 45.39051)
+script = ExtResource("64_u85y0")
+teleport_pos = Vector3(146.458, 30.2, 50)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room2/die place" unique_id=1805987685]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.489685, -0.46561527, 4.583954)
+shape = SubResource("BoxShape3D_hbmba")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room2/die place" unique_id=1625029685]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9087067, -0.57505417, 4.9002304)
+mesh = SubResource("BoxMesh_7u8at")
+
+[node name="AreaLight3D" type="AreaLight3D" parent="Room2/die place/MeshInstance3D" unique_id=1101192458]
+transform = Transform3D(0.5, 0, 0, 0, -2.1855694e-08, 0.5, 0, -0.5, -2.1855694e-08, 4.7115097, 2.6441755, -0.47118378)
+light_color = Color(0, 0.9000001, 1, 1)
+area_range = 80.166
+area_attenuation = -0.948
+
 [node name="Room3" type="StaticBody3D" parent="." unique_id=421446622]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 154.3691, 20.560005, 35.308773)
 script = ExtResource("40_pf4ct")
@@ -1551,6 +1616,37 @@ script = ExtResource("42_5w2ad")
 transform = Transform3D(1, 0, 0, 0, 1.098, 0, 0, 0, 1, -2.1534042, -0.29187965, 0.7301407)
 shape = SubResource("BoxShape3D_onfq4")
 
+[node name="die place" type="Area3D" parent="Room3" unique_id=1426344005]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 45.39051)
+script = ExtResource("64_u85y0")
+teleport_pos = Vector3(146.458, 30.2, 137.063)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room3/die place" unique_id=803773038]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.489685, -0.46561527, 4.583954)
+shape = SubResource("BoxShape3D_hbmba")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room3/die place" unique_id=672849973]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9087067, -0.57505417, 4.9002304)
+mesh = SubResource("BoxMesh_hbmba")
+
+[node name="AreaLight3D" type="AreaLight3D" parent="Room3/die place/MeshInstance3D" unique_id=1435392793]
+transform = Transform3D(0.5, 0, 0, 0, -2.1855694e-08, 0.5, 0, -0.5, -2.1855694e-08, 4.7115097, 2.6441755, -0.47118378)
+light_color = Color(1, 0, 0, 1)
+area_range = 80.166
+area_attenuation = -0.948
+
+[node name="GameplayMusic" type="Node" parent="." unique_id=1946514684]
+
+[node name="BackgroundMusicA" type="AudioStreamPlayer" parent="GameplayMusic" unique_id=893593339]
+stream = ExtResource("67_l74pm")
+mix_target = 2
+playback_type = 1
+script = ExtResource("68_l74pm")
+
+[node name="BackgroundMusicB" type="AudioStreamPlayer" parent="GameplayMusic" unique_id=209669834]
+stream = ExtResource("69_i7r67")
+script = ExtResource("70_i7r67")
+
 [connection signal="timeout" from="START GAME TIMER" to="." method="_on_start_game_timer_timeout"]
 [connection signal="timeout" from="START GAME TIMER" to="enemies" method="_on_start_game_timer_timeout"]
 [connection signal="timeout" from="START GAME TIMER" to="InGameTimer" method="_on_start_game_timer_timeout"]
@@ -1558,13 +1654,20 @@ shape = SubResource("BoxShape3D_onfq4")
 [connection signal="timeout" from="CanvasLayer/GAME START SCREEN/Timer" to="CanvasLayer/GAME START SCREEN" method="_on_timer_timeout"]
 [connection signal="timeout" from="CanvasLayer/PauseScreen/PauseTimer" to="CanvasLayer/PauseScreen" method="_on_pause_timer_timeout"]
 [connection signal="all_enemies_dead" from="enemies" to="InGameTimer" method="_on_enemies_all_enemies_dead"]
-[connection signal="body_entered" from="Player/Body/groundpoundcollision" to="Player/Body" method="_on_area_3d_body_entered"]
+[connection signal="all_enemies_dead" from="enemies" to="GameplayMusic/BackgroundMusicA" method="_on_enemies_all_enemies_dead"]
+[connection signal="all_enemies_dead" from="enemies" to="GameplayMusic/BackgroundMusicB" method="_on_enemies_all_enemies_dead"]
+[connection signal="player_died" from="Player" to="GameplayMusic/BackgroundMusicA" method="_on_player_player_died"]
+[connection signal="player_died" from="Player" to="GameplayMusic/BackgroundMusicB" method="_on_player_player_died"]
+[connection signal="hit_ground" from="Player/Body" to="Player/Camera3D" method="_on_body_hit_ground"]
 [connection signal="body_entered" from="Player/Body/groundpoundcollision" to="Player/Body" method="_on_groundpoundcollision_body_entered"]
+[connection signal="body_entered" from="Player/Body/groundpoundcollision" to="Player/Body" method="_on_area_3d_body_entered"]
 [connection signal="timeout" from="Player/Gun/ReloadTimer" to="Player/Gun" method="_on_reload_timer_timeout"]
 [connection signal="timeout" from="pizzas/PizzaSpawnTimer" to="pizzas" method="_on_pizza_spawn_timer_timeout"]
 [connection signal="timeout" from="InGameTimer" to="Player" method="_on_in_game_timer_timeout"]
 [connection signal="timeout" from="ComboSystem/ComboRunoutTimer" to="ComboSystem" method="_on_combo_runout_timer_timeout"]
 [connection signal="body_entered" from="Room2/Area3D" to="Room2/Area3D" method="_on_body_entered"]
 [connection signal="body_entered" from="Room2/Area3D2" to="Room2/Area3D2" method="_on_body_entered"]
+[connection signal="body_entered" from="Room2/die place" to="Room2/die place" method="_on_body_entered"]
 [connection signal="body_entered" from="Room3/Area3D" to="Room3/Area3D" method="_on_body_entered"]
 [connection signal="body_entered" from="Room3/Area3D2" to="Room3/Area3D2" method="_on_body_entered"]
+[connection signal="body_entered" from="Room3/die place" to="Room3/die place" method="_on_body_entered"]

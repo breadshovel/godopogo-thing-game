@@ -4,6 +4,7 @@ var boom_sound: AudioStream = preload("res://universfield-impact-cinematic-boom-
 
 @onready var timer = $"START GAME TIMER"
 var game_start
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	start()
@@ -30,7 +31,7 @@ func _process(delta: float) -> void:
 		$"CanvasLayer/GAME START SCREEN/Label".visible = false
 		$"CanvasLayer/GAME START SCREEN/Label2".visible = false
 		$"CanvasLayer/GAME START SCREEN/Label3".visible = true
-	print($"START GAME TIMER".time_left)
+	#print($"START GAME TIMER".time_left)
 	
 func _on_start_game_timer_timeout() -> void:
 	$"CanvasLayer/GAME START SCREEN".visible = false

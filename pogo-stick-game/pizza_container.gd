@@ -3,7 +3,7 @@ extends Sprite2D
 const EMPTY = preload("res://Textures/pizza container.png")
 const FULL = preload("res://Textures/pizza container full.png")
 
-@onready var player = $"../../Player"
+@onready var player = $"../../../Player"
 @onready var counter = $"../PizzaAmount"
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

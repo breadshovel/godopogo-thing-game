@@ -4,13 +4,16 @@ var player: AudioStreamPlayer
 var death: AudioStream = preload("res://shepard_tone_20000ms.wav")
 
 func _ready():
-	player = AudioStreamPlayer.new()
-	add_child(player)
+	pass#player = AudioStreamPlayer.new()
+	#add_child(player)
 
 func load_audiostream(path: StringName):
 	return load(path)
 
 func play_audiostream(stream: AudioStream, fromPosition: float = 0.0, pitch_scale: float = 1.0):
+	player = AudioStreamPlayer.new()
+	add_child(player)
+	
 	player.stream = stream
 	player.pitch_scale = pitch_scale
 	player.play(fromPosition)
@@ -25,7 +28,7 @@ var tick2 := 0.0
 const DEATH_SEQ_LENGTH: float = 1
 
 func check_death_sequence(plr: Player, deathScreen: Sprite2D, delta: float, time_left):
-		print("check_death_sequence was called")
+		#print("check_death_sequence was called")
 		tick += delta
 		tick2 += delta
 		
@@ -33,7 +36,7 @@ func check_death_sequence(plr: Player, deathScreen: Sprite2D, delta: float, time
 		deathScreen.visible = true
 		
 		#flash death screen back and forth every frame
-		print(tick)
+		#print(tick)
 		if tick >= .05:
 			if deathScreen.texture.resource_path == "res://deathscreenframe1.png":
 				deathScreen.texture = load("res://deathscreenframe2.png")
@@ -45,5 +48,7 @@ func check_death_sequence(plr: Player, deathScreen: Sprite2D, delta: float, time
 			
 		#reset game
 		if tick2 >= DEATH_SEQ_LENGTH:
+			tick = 0
+			tick2 = 0
 			get_tree().change_scene_to_file("res://titlescreen.tscn")
 			player.stop()

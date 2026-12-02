@@ -10,6 +10,7 @@ signal combo_started
 signal combo_ended
 signal shoot
 signal reload_completed
+signal game_start
 
 var player_teleport_position
 

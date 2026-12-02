@@ -1,20 +1,29 @@
 extends CharacterBody3D
 
-var damage_sound: AudioStream = preload("res://Sounds/Bite.wav")
+var damage_sound: AudioStream = preload("res://Sounds/hitHurt.wav")
 var death_sound: AudioStream = preload("res://universfield-dramatic-death-collapse-352720.mp3")
 
 var SPEED = randf_range(4.5, 23)#5.0
 var speed_backup = SPEED
+var speed_backup2 = SPEED
 const JUMP_VELOCITY = 7
 var jump = false
 var movement_decision: Vector2
 var health = 100
+var old_speed: float
 
 func _ready() -> void:
 	if SPEED >= 15:
 		var material = $MeshInstance3D.get_active_material(0)
 #		if material:
 		material.albedo_color = Color.RED
+	
+	SignalBus.pizzaria_entered.connect(func(): 
+		SPEED = 0
+		speed_backup = 0)
+	SignalBus.pizzaria_exited.connect(func(): 
+		SPEED = speed_backup2
+		speed_backup = speed_backup2)
 
 func _physics_process(delta: float) -> void:
 	#if die, die
