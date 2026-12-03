@@ -54,17 +54,11 @@ var recoil_direction: Vector3 = Vector3.ZERO
 var recoil_friction
 var direction
 var move_vel: Vector3 = Vector3.ZERO
-var current_hotbar_item = 1
 var recoil_amount
 
 var in_building := false
 
 signal hit_ground
-
-var inventory = {
-	1: "Pistol",
-	2: "Shotgun"
-}
 
 @onready var plr = $".."
 
@@ -85,8 +79,6 @@ func init(hitpoints: int, cs3D: CollisionShape3D):
 	for node in get_tree().get_nodes_in_group("PlayerMeters"):
 		if node is MeterProgressBar:
 			meters[node.Type] = node
-			
-	$"../Gun".set_gun(inventory[current_hotbar_item])
 
 func high_jump():
 	velocity.y = jump_velocity
@@ -103,12 +95,6 @@ func input_update(deltaTime: float):
 	meters[MeterProgressBar.MeterType.Health].update_bar(health)
 
 	extra_health_bar = $"../../CanvasLayer/Meters/PlayerExtraHealthBar"
-	
-	if Input.is_action_just_pressed("scroll_up") or Input.is_action_just_pressed("scroll_down"):
-		if current_hotbar_item == 1:
-			current_hotbar_item = 2
-		else:
-			current_hotbar_item = 1
 	
 	if health > 100:
 		extra_health = health - 100
@@ -172,11 +158,7 @@ func input_update(deltaTime: float):
 				#deg_to_rad(10)
 		#)
 
-func physics_control(delta: float):
-	
-	#---switchguns----
-	$"../Gun".set_gun(inventory[current_hotbar_item])
-	
+func physics_control(delta: float):	
 	#--------------------------DEATH LOGIC----------------------------
 	if position.y <= 0:
 		health = 0

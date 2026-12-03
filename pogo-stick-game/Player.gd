@@ -12,8 +12,11 @@ var is_on_floor: bool
 
 signal player_died
 
+var inventory: PlayerInventory
+
 #literally just set starting point
 func _ready() -> void:
+	inventory = PlayerInventory.new($Gun)
 	controller = $Body
 	controller.init(manage_starting_health(), $Body/groundpoundcollision/CollisionShape3D)
 	$"../enemies".all_enemies_dead.connect(heal_based_on_time_left)
@@ -85,8 +88,3 @@ func enemy_kill_payout():
 		SignalBus.announce("COMBO " + str($"../ComboSystem".displayed_combo_count) + "\n" + 
 						   "+" + str(egg_shells) + "EGG SHELLS" + "\n" +
 						   "+1 TIME", 1, Vector2(randf_range(-200, 200), randf_range(-100, 300)))
-		
-	
-	
-	
-	

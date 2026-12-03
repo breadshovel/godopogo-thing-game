@@ -1,4 +1,4 @@
-extends Node3D
+class_name Gun extends Node3D
 
 var reload_speed = 0
 var bullet_amount = 0
@@ -6,7 +6,7 @@ var bullet_speed = 0
 var scatter = 0
 var bullet_despawn_ticks = 0
 var recoil_amount = 0
-var current_gun = ""
+var current_gun = "Pistol"
 var shots_cap_amount
 var shoot_sound: Resource
 var shootsound_speed
