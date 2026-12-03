@@ -13,9 +13,13 @@ var is_on_floor: bool
 signal player_died
 
 var inventory: PlayerInventory
+var already_loaded: bool = false
 
 #literally just set starting point
 func _ready() -> void:
+	if already_loaded: return
+	already_loaded = true
+	
 	inventory = PlayerInventory.new($Gun)
 	controller = $Body
 	controller.init(manage_starting_health(), $Body/groundpoundcollision/CollisionShape3D)

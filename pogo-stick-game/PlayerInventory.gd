@@ -39,6 +39,7 @@ func handle_input(action_name: StringName, inp_state: InputEater.InputState, _de
 func handle_slot_registration(slot: HotbarSlot):
 	hotbar_slots[slot.SLOT_NUMBER] = slot
 	if (slot.SLOT_NUMBER == min_slot):
+		print("this should run only once")
 		select_slot(min_slot)
 		
 	if (slot.SLOT_NUMBER > max_slot): max_slot = slot.SLOT_NUMBER
