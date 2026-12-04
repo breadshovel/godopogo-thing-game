@@ -2,6 +2,7 @@ extends CharacterBody3D
 
 var damage_sound: AudioStream = preload("res://Sounds/hitHurt.wav")
 var death_sound: AudioStream = preload("res://universfield-dramatic-death-collapse-352720.mp3")
+var player_damage_sound: AudioStream = preload("res://Sounds/hitHurt (1).wav")
 
 var SPEED = randf_range(4.5, 23)#5.0
 var speed_backup = SPEED
@@ -11,6 +12,8 @@ var jump = false
 var movement_decision: Vector2
 var health = 100
 var old_speed: float
+var sound_cooldown_go_back_to = randf_range(.2,.3)
+var sound_cooldown: float = sound_cooldown_go_back_to
 
 func _ready() -> void:
 	if SPEED >= 15:
@@ -18,12 +21,12 @@ func _ready() -> void:
 #		if material:
 		material.albedo_color = Color.RED
 	
-	SignalBus.pizzaria_entered.connect(func(): 
-		SPEED = 0
-		speed_backup = 0)
-	SignalBus.pizzaria_exited.connect(func(): 
-		SPEED = speed_backup2
-		speed_backup = speed_backup2)
+	if $"../../Player/Body":
+		if $"../../Player/Body".in_building:
+			stay_still()
+	
+	SignalBus.pizzaria_entered.connect(stay_still)
+	SignalBus.pizzaria_exited.connect(allow_movement)
 
 func _physics_process(delta: float) -> void:
 	#if die, die
@@ -92,6 +95,11 @@ func _physics_process(delta: float) -> void:
 		if collider.name == "Body":
 			if not collider.ground_pound and not collider.on_high_jump:
 				collider.health -= 1
+				sound_cooldown -= delta
+				
+				if sound_cooldown <= 0:
+					SoundSystem.play_audiostream(player_damage_sound, 0.0, 1.0)
+					sound_cooldown = sound_cooldown_go_back_to
 			#if randf_range(0, 10) < 1:
 				#HEALTH -= 10
 
@@ -129,3 +137,11 @@ func knockback() -> void:
 	movement_decision = Vector2(0, 1)
 	$Timer.start(3)
 	SPEED = 20
+
+func stay_still(): 
+		SPEED = 0
+		speed_backup = 0
+		
+func allow_movement(): 
+		SPEED = speed_backup2
+		speed_backup = speed_backup2

@@ -43,7 +43,6 @@ func _on_start_game_timer_timeout() -> void:
 	#$BackgroundMusic.start()
 
 
-
 #-------------BOOM SOUND AAAAAAAAAAAAA------------------------
 
 func _on_timer_timeout() -> void:

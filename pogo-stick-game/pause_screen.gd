@@ -19,3 +19,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_tree().paused = !get_tree().paused
 		visible = get_tree().paused
 		$"../Controls".visible = get_tree().paused
+		
+		if get_tree().paused:
+			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		elif get_tree().paused:
+			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED

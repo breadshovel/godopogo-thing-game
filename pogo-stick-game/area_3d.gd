@@ -14,3 +14,4 @@ func _on_body_entered(body: Node3D) -> void:
 	if body.get_parent().name == "Player":
 		body.global_position = SignalBus.player_teleport_position
 		SignalBus.pizzaria_exited.emit()
+		body.on_high_jump = true

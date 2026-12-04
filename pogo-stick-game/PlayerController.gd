@@ -1,6 +1,7 @@
 class_name PlayerController extends CharacterBody3D
 # centralized place for controlling the player's movement and ui
 # written by: zmopd 11/18/26
+const GROUND_POUND_SOUND = preload("res://Sounds/hitHurt (2).wav")
 
 class Constants:
 	static var ON_HJUMP_ENTERED: Signal = SignalBus.signal_create("on_jump_entered", [
@@ -13,7 +14,6 @@ class Constants:
 	static var ON_HJUMP_ENDED: Signal = SignalBus.signal_create("on_jump_ended", [
 		{ "name": "controller", "type": TYPE_OBJECT }
 	])
-	
 	
 	#sound
 	static var TROMBOING: AudioStream = preload("res://Sounds/07 Tromboing.mp3")
@@ -243,6 +243,7 @@ func _on_groundpoundcollision_body_entered(body: Node3D) -> void:
 	if ground_pound and body.get_parent().name == "enemies":
 		#print(body.name)
 		body.knockback()
+		SoundSystem.play_audiostream(GROUND_POUND_SOUND, 0, 1)
 		
 func pizza_healing():
 	if Input.is_action_just_pressed("heal") and plr.pizza_amount > 0:

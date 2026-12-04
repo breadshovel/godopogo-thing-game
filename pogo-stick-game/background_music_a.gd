@@ -14,13 +14,15 @@ func _process(delta: float) -> void:
 func play_check():
 	if $"../..".wave == 1:
 		play()
-	volume_db = -80
+		volume_db = -80
 
 func down_volume():#func _on_enemies_all_enemies_dead() -> void:
+	print("building exited")
 	volume_db = -80
 
 func up_volume():
 	volume_db = 0
-
+	print("building entered")
+	
 func _on_player_player_died() -> void:
 	volume_db = -80

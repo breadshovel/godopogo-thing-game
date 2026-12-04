@@ -15,7 +15,7 @@ func _process(delta: float) -> void:
 func play_check():
 	if $"../..".wave == 1:
 		play()
-	volume_db = 0
+		volume_db = 0
 	
 func up_volume():
 	volume_db = 0

@@ -60,7 +60,7 @@ func _process(_d: float):
 		to_player_first_person()
 	else:
 		to_player_third_person()
-	print(stored_plr_offset.origin.y)
+	#print(stored_plr_offset.origin.y)
 	
 	#if player.is_on_floor:
 	#	set_cam_y()
@@ -77,7 +77,7 @@ func _unhandled_input(event: InputEvent):
 
 func set_cam_y(y):
 	store_y = y
-	print(store_y)
+	#print(store_y)
 
 func set_y_building():
 	store_y = 26.3411254882813

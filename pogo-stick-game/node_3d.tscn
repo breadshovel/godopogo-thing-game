@@ -282,7 +282,6 @@ func _process(delta: float) -> void:
 	#print(game_start)
 	#print(round(2 ^ ($\"..\".wave - 1)))
 
-
 func _on_start_game_timer_timeout() -> void:
 	game_start = true
 	SignalBus.game_start.emit()
@@ -290,7 +289,7 @@ func _on_start_game_timer_timeout() -> void:
 	var enemy_spawn_count = ceil(1.5 ** ($\"..\".wave))
 	
 	SpawnSystem.spawn_objects(ENEMY, enemy_spawn_count, $\".\", 3, false, false)
-		
+	
 func next_wave() -> void:
 	time_left_at_end = $\"../InGameTimer\".time_left
 	$\"..\".wave += 1
@@ -301,6 +300,7 @@ func next_wave() -> void:
 	$\"../CanvasLayer/GAME START SCREEN\".visible = true
 	$\"../CanvasLayer/GAME START SCREEN/Label3\".visible = false
 	all_enemies_dead.emit()
+	
 "
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_hbmba"]
@@ -1617,7 +1617,7 @@ CTRL = ground pound
 RIGHT CLICK = eat pizza
 SCROLL WHEEL = change gun
 
-R = lock/unlock mouse
+`/~ = lock/unlock mouse
 ESC = pause"
 
 [node name="Meters" type="Control" parent="CanvasLayer" unique_id=21901292]
@@ -2424,7 +2424,6 @@ script = ExtResource("70_i7r67")
 
 [node name="Room4" type="StaticBody3D" parent="." unique_id=1113369919]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 296.04788, 20.560005, -51.75449)
-visible = false
 
 [node name="Platform 1" type="CollisionShape3D" parent="Room4" unique_id=1300478855]
 transform = Transform3D(1.6274017, 0, 0, 0, 4.3098507, 0, 0, 0, 1.5390754, 4.379265, 0.5428419, 51.39175)
