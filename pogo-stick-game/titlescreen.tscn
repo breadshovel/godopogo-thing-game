@@ -4,7 +4,18 @@
 [ext_resource type="Texture2D" uid="uid://bjob4ba6d3ums" path="res://play buitton.png" id="2_goadl"]
 [ext_resource type="Texture2D" uid="uid://d1t328c2yss07" path="res://play buitton4.png" id="3_hxypl"]
 [ext_resource type="Texture2D" uid="uid://358k1olh5lus" path="res://SCREEN.png" id="4_hxypl"]
+[ext_resource type="Texture2D" uid="uid://csbrxrjxky0cd" path="res://Textures/tutorial screen 1.png" id="6_ihoui"]
+[ext_resource type="Texture2D" uid="uid://dqcdjhi53glso" path="res://Textures/tutorial question.png" id="6_jtfbd"]
 [ext_resource type="AudioStream" uid="uid://bmyxo266aifge" path="res://Sounds/titlescreen FINAL maybe.mp3" id="6_o0614"]
+[ext_resource type="Texture2D" uid="uid://d03gumitpd32n" path="res://Textures/yes.png" id="7_8au8e"]
+[ext_resource type="Texture2D" uid="uid://bfx8cwt786o41" path="res://Textures/tutorial screen 2.png" id="7_jrr3x"]
+[ext_resource type="Texture2D" uid="uid://d1f4jacaxo5f2" path="res://Textures/yes pressing.png" id="8_0n2tb"]
+[ext_resource type="Texture2D" uid="uid://bhcuwken4ptj1" path="res://Textures/no.png" id="8_ginf8"]
+[ext_resource type="Texture2D" uid="uid://dr2hilm1scuct" path="res://Textures/yes pressed.png" id="8_h0ogd"]
+[ext_resource type="Script" uid="uid://btowpaesga6he" path="res://yes.gd" id="10_b2xx1"]
+[ext_resource type="Texture2D" uid="uid://nc3g0lgk3141" path="res://Textures/no pressing.png" id="10_wbvm3"]
+[ext_resource type="Texture2D" uid="uid://baywqs1x7xb5u" path="res://Textures/no pressed.png" id="11_xxsfr"]
+[ext_resource type="Script" uid="uid://dldxp7ma3so8e" path="res://no.gd" id="13_xxsfr"]
 
 [sub_resource type="GDScript" id="GDScript_ype4i"]
 script/source = "extends Node2D
@@ -113,7 +124,8 @@ func _on_intro_comence_timer_timeout() -> void:
 script/source = "extends TextureButton
 
 func _on_pressed() -> void:
-	get_tree().change_scene_to_file(\"res://node_3d.tscn\") # changes to main game when pressed
+	#get_tree().change_scene_to_file(\"res://node_3d.tscn\") # changes to main game when pressed
+	$\"../TutorialQuestion\".visible = true
 "
 
 [node name="Titlescreen" type="Node2D" unique_id=1757010949]
@@ -131,7 +143,7 @@ texture = ExtResource("4_hxypl")
 [node name="PlayButton" type="TextureButton" parent="." unique_id=542921238]
 visible = false
 modulate = Color(0.28155392, 0, 0.28155392, 1)
-z_index = 16
+z_index = 2
 texture_filter = 1
 offset_left = 359.0
 offset_top = 263.0
@@ -171,8 +183,49 @@ wait_time = 1.846
 [node name="StartTimer" type="Timer" parent="." unique_id=227175633]
 wait_time = 0.25
 
+[node name="TutorialScreen1" type="Sprite2D" parent="." unique_id=134838078]
+visible = false
+z_index = 9
+position = Vector2(427, 240)
+texture = ExtResource("6_ihoui")
+
+[node name="TutorialScreen2" type="Sprite2D" parent="." unique_id=663258191]
+visible = false
+z_index = 10
+texture_filter = 1
+position = Vector2(427, 240)
+texture = ExtResource("7_jrr3x")
+
+[node name="TutorialQuestion" type="Sprite2D" parent="." unique_id=1111329234]
+visible = false
+z_index = 16
+position = Vector2(459, 254)
+texture = ExtResource("6_jtfbd")
+
+[node name="yes" type="TextureButton" parent="TutorialQuestion" unique_id=902923967]
+offset_left = -195.0
+offset_top = -4.0
+offset_right = -71.0
+offset_bottom = 69.0
+texture_normal = ExtResource("7_8au8e")
+texture_pressed = ExtResource("8_h0ogd")
+texture_hover = ExtResource("8_0n2tb")
+script = ExtResource("10_b2xx1")
+
+[node name="no" type="TextureButton" parent="TutorialQuestion" unique_id=790573270]
+offset_left = -58.0
+offset_top = -3.0
+offset_right = 66.0
+offset_bottom = 70.0
+texture_normal = ExtResource("8_ginf8")
+texture_pressed = ExtResource("11_xxsfr")
+texture_hover = ExtResource("10_wbvm3")
+script = ExtResource("13_xxsfr")
+
 [connection signal="timeout" from="INTRO COMENCE TIMER" to="." method="_on_intro_comence_timer_timeout"]
 [connection signal="pressed" from="PlayButton" to="PlayButton" method="_on_pressed"]
 [connection signal="pressed" from="PlayButton2" to="PlayButton2" method="_on_pressed"]
 [connection signal="timeout" from="BPM_Timer" to="." method="_on_bpm_timer_timeout"]
 [connection signal="timeout" from="StartTimer" to="." method="_on_start_timer_timeout"]
+[connection signal="pressed" from="TutorialQuestion/yes" to="TutorialQuestion/yes" method="_on_pressed"]
+[connection signal="pressed" from="TutorialQuestion/no" to="TutorialQuestion/no" method="_on_pressed"]

@@ -3,8 +3,10 @@ extends Node
 const PIZZA = preload("res://pizza.tscn")
 const PIZZARIA = preload("res://pizzaria.tscn")
 const AMMORIA = preload("res://ammoria.tscn")
+const ITEM_SHOP_BUILDING = preload("res://item_shop_building.tscn")
 
 var yellow = true
+var spawn_distance
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -28,3 +30,12 @@ func _on_pizza_spawn_timer_timeout() -> void:
 			yellow = false
 	$PizzaSpawnTimer.start_pizza_timer()
 #	pizza # Replace with function body.
+
+func spawn_item_shop():
+	var item_shop = ITEM_SHOP_BUILDING.instantiate()
+	add_child(item_shop)
+	item_shop.position = $"../Player".position
+	item_shop.position.x += 10
+	item_shop.rotation.y = $"../Player/Body".rotation.y
+	
+	

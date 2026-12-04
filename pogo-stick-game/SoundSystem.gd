@@ -48,6 +48,8 @@ func check_death_sequence(plr: Player, deathScreen: Sprite2D, delta: float, time
 			
 		#reset game
 		if tick2 >= DEATH_SEQ_LENGTH:
+			for child in get_children():
+				child.queue_free()
 			tick = 0
 			tick2 = 0
 			get_tree().change_scene_to_file("res://titlescreen.tscn")

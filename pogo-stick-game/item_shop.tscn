@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://b7vv77nn7xw8o"]
+
+[ext_resource type="Texture2D" uid="uid://71on5udofqgi" path="res://Textures/interior_shop.png" id="1_grwh7"]
+
+[node name="Node2D" type="Node2D" unique_id=75417553]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1215236864]
+texture_filter = 1
+position = Vector2(398, 239)
+
+[node name="InteriorShop" type="Sprite2D" parent="." unique_id=671150405]
+texture_filter = 1
+position = Vector2(399.83374, 240.02763)
+scale = Vector2(2.0088625, 2.0088625)
+texture = ExtResource("1_grwh7")
+
+[node name="TextureButton" type="TextureButton" parent="." unique_id=1334693450]
+offset_left = 316.0
+offset_top = 77.0
+offset_right = 356.0
+offset_bottom = 117.0
+
+[node name="TextureButton2" type="TextureButton" parent="." unique_id=947081210]
+offset_left = 194.0
+offset_top = 76.0
+offset_right = 234.0
+offset_bottom = 116.0
+
+[node name="TextureButton3" type="TextureButton" parent="." unique_id=319129044]
+offset_left = 194.0
+offset_top = 76.0
+offset_right = 234.0
+offset_bottom = 116.0
+
+[node name="TextureButton4" type="TextureButton" parent="." unique_id=1650856679]
+offset_left = 194.0
+offset_top = 76.0
+offset_right = 234.0
+offset_bottom = 116.0
+
+[node name="TextureButton5" type="TextureButton" parent="." unique_id=1095524512]
+offset_left = 194.0
+offset_top = 76.0
+offset_right = 234.0
+offset_bottom = 116.0
+
+[node name="TextureButton6" type="TextureButton" parent="." unique_id=1047851279]
+offset_left = 194.0
+offset_top = 76.0
+offset_right = 234.0
+offset_bottom = 116.0

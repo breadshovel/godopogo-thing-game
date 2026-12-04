@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://ba2t5rom7eylm"]
+
+[ext_resource type="Script" uid="uid://b5tssw4tb34rg" path="res://tutorial_screen_1.gd" id="1_7n6eb"]
+
+[node name="tutorial" type="Node2D" unique_id=1496645203]
+
+[node name="TutorialScreen1" type="Sprite2D" parent="." unique_id=1559857892]
+z_index = 9
+script = ExtResource("1_7n6eb")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=170375865]

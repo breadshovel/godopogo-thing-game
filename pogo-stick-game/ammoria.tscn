@@ -60,7 +60,7 @@ func _process(delta: float) -> void:
 [node name="Ammo Depot" type="StaticBody3D" unique_id=295164461]
 transform = Transform3D(0.53416854, 0, -0.5955367, 0, 0.8, 0, 0.5955367, 0, 0.53416854, 0, 0, 0)
 script = ExtResource("1_vpw3y")
-teleport_pos = Vector3(146.458, 30.2, 137.063)
+teleport_pos = Vector3(468.65, 30.2, 137.063)
 
 [node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=547417311]
 transform = Transform3D(8.069884, 0, 0, 0, 8.0532055, 0, 0, 0, 12.866898, 0, 3.5994234, 0)

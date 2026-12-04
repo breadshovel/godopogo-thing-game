@@ -31,6 +31,9 @@ material = SubResource("StandardMaterial3D_nuxcn")
 [sub_resource type="GDScript" id="GDScript_m1we3"]
 script/source = "extends Sprite3D
 
+const TUTORIAL_SCREEN_1 = preload(\"res://Textures/tutorial screen 1.png\")
+const TUTORIAL_SCREEN_2 = preload(\"res://Textures/tutorial screen 2.png\")
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -60,7 +63,7 @@ func _process(delta: float) -> void:
 [node name="Pizzaria" type="StaticBody3D" unique_id=295164461]
 transform = Transform3D(0.53416854, 0, -0.5955367, 0, 0.8, 0, 0.5955367, 0, 0.53416854, 0, 0, 0)
 script = ExtResource("1_oidye")
-teleport_pos = Vector3(146.458, 30.2, 50)
+teleport_pos = Vector3(468.65, 30.2, 50)
 
 [node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=547417311]
 transform = Transform3D(8.069884, 0, 0, 0, 8.0532055, 0, 0, 0, 12.866898, 0, 3.5994234, 0)
