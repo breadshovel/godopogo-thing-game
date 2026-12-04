@@ -1,4 +1,4 @@
-extends Node3D
+class_name Gun extends Node3D
 
 var reload_speed = 0
 var bullet_amount = 0

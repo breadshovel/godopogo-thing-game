@@ -14,8 +14,8 @@
 [ext_resource type="ArrayMesh" uid="uid://chj60m1q2n557" path="res://Part Studio 1.obj" id="8_tuemg"]
 [ext_resource type="Texture2D" uid="uid://eqs0fliwhlms" path="res://Textures/player healthbar interior 2.png" id="8_ype4i"]
 [ext_resource type="Texture2D" uid="uid://kqr7g7abgicl" path="res://Textures/pistol hotbar.png" id="9_dvobo"]
+[ext_resource type="Script" uid="uid://b03je0k76cqxe" path="res://HotbarSlot.gd" id="9_l74pm"]
 [ext_resource type="Texture2D" uid="uid://cguntu1h4jwcd" path="res://progress bar empty.png" id="10_cdqbm"]
-[ext_resource type="Script" uid="uid://nhh0dmq5fdms" path="res://sprite_2d_2.gd" id="10_gvloe"]
 [ext_resource type="Texture2D" uid="uid://diwvrgy5minyr" path="res://Textures/pistol hotbar held.png" id="11_m5u2i"]
 [ext_resource type="Texture2D" uid="uid://cu7421isym660" path="res://progress bar interior3.png" id="11_wlxy5"]
 [ext_resource type="Texture2D" uid="uid://dlemtxvyyne5a" path="res://Textures/shotgun hotbar.png" id="12_7u8at"]
@@ -1571,18 +1571,18 @@ script = ExtResource("8_brp11")
 
 [node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Hotbar" unique_id=1187094821]
 texture = ExtResource("9_dvobo")
-script = ExtResource("10_gvloe")
+script = ExtResource("9_l74pm")
 ITEM_HOTBAR_NOT_HELD = ExtResource("9_dvobo")
 ITEM_HOTBAR_HELD = ExtResource("11_m5u2i")
-hotbar_item = 1
+SLOT_NUMBER = 1
 
 [node name="Sprite2D2" type="Sprite2D" parent="CanvasLayer/Hotbar" unique_id=1044992140]
 position = Vector2(111, 0)
 texture = ExtResource("12_7u8at")
-script = ExtResource("10_gvloe")
+script = ExtResource("9_l74pm")
 ITEM_HOTBAR_NOT_HELD = ExtResource("12_7u8at")
 ITEM_HOTBAR_HELD = ExtResource("13_u85y0")
-hotbar_item = 2
+SLOT_NUMBER = 2
 
 [node name="Sprite2D3" type="Sprite2D" parent="CanvasLayer/Hotbar" unique_id=2059120008]
 
