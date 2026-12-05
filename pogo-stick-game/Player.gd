@@ -26,6 +26,14 @@ func _ready() -> void:
 	$"../enemies".all_enemies_dead.connect(heal_based_on_time_left)
 	SignalBus.enemy_died.connect(enemy_kill_payout)
 
+func _exit_tree() -> void:
+	if inventory:
+		inventory.free()
+		inventory = null
+	
+	if SignalBus.enemy_died.is_connected(enemy_kill_payout):
+		SignalBus.enemy_died.disconnect(enemy_kill_payout)
+		
 func _process(delta: float) -> void:
 	if $"..".game_start:
 		if (controller.health <= 0) or ran_out_of_time:
@@ -89,5 +97,5 @@ func enemy_kill_payout():
 		$"../InGameTimer".start($"../InGameTimer".time_left + 1)
 	
 		SignalBus.announce("COMBO " + str($"../ComboSystem".displayed_combo_count) + "\n" + 
-						   "+" + str(egg_shells) + "EGG SHELLS" + "\n" +
+						   "+" + str(egg_shells) + " SCORE" + "\n" +
 						   "+1 TIME", 1, Vector2(randf_range(-200, 200), randf_range(-100, 300)))
