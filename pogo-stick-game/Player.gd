@@ -15,6 +15,9 @@ signal player_died
 var inventory: PlayerInventory
 var already_loaded: bool = false
 
+#attributes
+var extra_health = GameState.extra_health
+
 #literally just set starting point
 func _ready() -> void:
 	if already_loaded: return
@@ -76,19 +79,24 @@ func heal_based_on_time_left():
 #written by truman 11/23/2026
 func extra_health_managment(added_health):
 	
-	if controller.health >= 100:
-		controller.health += (added_health / 2)
-	
-	elif (controller.health + added_health) > 100:
-		var difference = (100 - controller.health)
-		var extra = (added_health - difference) / 2
+	if extra_health:
+		if controller.health >= 100:
+			controller.health += (added_health / 2)
 		
-		controller.health = 100 + extra
-		
+		elif (controller.health + added_health) > 100:
+			var difference = (100 - controller.health)
+			var extra = (added_health - difference) / 2
+			
+			controller.health = 100 + extra
+			
+		else:
+			controller.health += added_health
+			
+		if controller.health > 200: controller.health = 200 
 	else:
 		controller.health += added_health
 		
-	if controller.health > 200: controller.health = 200 
+		if controller.health > 100: controller.health = 100
 	
 func enemy_kill_payout():
 	egg_shells += int($"../ComboSystem".eggshells_payout() * $"../InGameTimer".start_amount / $"../InGameTimer".time_left)

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dsnvmawtj7h04"
+path="res://.godot/imported/itemshop music.ogg-0c04f797dce57d0af39fe9aa28d6f7eb.oggvorbisstr"
+
+[deps]
+
+source_file="res://Sounds/itemshop music.ogg"
+dest_files=["res://.godot/imported/itemshop music.ogg-0c04f797dce57d0af39fe9aa28d6f7eb.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4

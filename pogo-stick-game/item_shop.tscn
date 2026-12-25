@@ -1,51 +1,111 @@
 [gd_scene format=3 uid="uid://b7vv77nn7xw8o"]
 
 [ext_resource type="Texture2D" uid="uid://71on5udofqgi" path="res://Textures/interior_shop.png" id="1_grwh7"]
+[ext_resource type="Script" uid="uid://sshiouw2ld73" path="res://item_shop.gd" id="1_s134s"]
+[ext_resource type="Texture2D" uid="uid://dwwcnir7kr5be" path="res://Textures/ammo_shop/shopkeeper_sprites/shopkeeper_sprite_0.png" id="2_4lk1x"]
+[ext_resource type="AudioStream" uid="uid://dsnvmawtj7h04" path="res://Sounds/itemshop music.ogg" id="2_37q6m"]
+[ext_resource type="Texture2D" uid="uid://djl7pyrgi6vng" path="res://Textures/ammo_shop/shopkeeper_sprites/shopkeeper_sprite_1.png" id="3_l5ty7"]
+[ext_resource type="Texture2D" uid="uid://cxyhdk4er8cao" path="res://Textures/ammo_shop/return to game.png" id="5_4lk1x"]
+[ext_resource type="Script" uid="uid://b1ltcxub8fxd5" path="res://return_button.gd" id="6_l5ty7"]
+[ext_resource type="Script" uid="uid://dcbvlu2ocfrxh" path="res://shop_selection.gd" id="6_xswqw"]
+[ext_resource type="Script" uid="uid://chcj56liqy4b" path="res://health_boost.gd" id="8_wr3bq"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hbmba"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_4lk1x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_l5ty7")
+}],
+"loop": 1,
+"name": &"smile",
+"speed": 2.0
+}]
 
 [node name="Node2D" type="Node2D" unique_id=75417553]
+script = ExtResource("1_s134s")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=715068212]
+stream = ExtResource("2_37q6m")
+volume_db = -10.989
+autoplay = true
+parameters/looping = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1372348222]
+z_index = 1
+texture_filter = 1
+position = Vector2(136, -100)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_hbmba")
+animation = &"smile"
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1215236864]
 texture_filter = 1
-position = Vector2(398, 239)
 
 [node name="InteriorShop" type="Sprite2D" parent="." unique_id=671150405]
 texture_filter = 1
-position = Vector2(399.83374, 240.02763)
-scale = Vector2(2.0088625, 2.0088625)
+scale = Vector2(2, 2)
 texture = ExtResource("1_grwh7")
 
-[node name="TextureButton" type="TextureButton" parent="." unique_id=1334693450]
-offset_left = 316.0
-offset_top = 77.0
-offset_right = 356.0
-offset_bottom = 117.0
+[node name="Buttons" type="Node" parent="." unique_id=45055850]
 
-[node name="TextureButton2" type="TextureButton" parent="." unique_id=947081210]
-offset_left = 194.0
-offset_top = 76.0
-offset_right = 234.0
-offset_bottom = 116.0
+[node name="ShopSelection1" type="TextureButton" parent="Buttons" unique_id=947081210]
+texture_filter = 1
+offset_left = -204.0
+offset_top = -240.0
+offset_right = -164.0
+offset_bottom = -200.0
+script = ExtResource("6_xswqw")
 
-[node name="TextureButton3" type="TextureButton" parent="." unique_id=319129044]
-offset_left = 194.0
-offset_top = 76.0
-offset_right = 234.0
-offset_bottom = 116.0
+[node name="ShopSelection2" type="TextureButton" parent="Buttons" unique_id=1334693450]
+offset_left = -86.0
+offset_top = -244.0
+offset_right = -46.0
+offset_bottom = -204.0
 
-[node name="TextureButton4" type="TextureButton" parent="." unique_id=1650856679]
-offset_left = 194.0
-offset_top = 76.0
-offset_right = 234.0
-offset_bottom = 116.0
+[node name="ShopSelection3" type="TextureButton" parent="Buttons" unique_id=1650856679]
+texture_filter = 1
+offset_left = -223.0
+offset_top = -187.0
+offset_right = -183.0
+offset_bottom = -147.0
+scale = Vector2(2, 2)
+script = ExtResource("6_xswqw")
 
-[node name="TextureButton5" type="TextureButton" parent="." unique_id=1095524512]
-offset_left = 194.0
-offset_top = 76.0
-offset_right = 234.0
-offset_bottom = 116.0
+[node name="ShopSelection4" type="TextureButton" parent="Buttons" unique_id=319129044]
+offset_left = -84.0
+offset_top = -162.0
+offset_right = -44.0
+offset_bottom = -122.0
 
-[node name="TextureButton6" type="TextureButton" parent="." unique_id=1047851279]
-offset_left = 194.0
-offset_top = 76.0
-offset_right = 234.0
-offset_bottom = 116.0
+[node name="ShopSelection5" type="TextureButton" parent="Buttons" unique_id=1047851279]
+offset_left = -204.0
+offset_top = -88.0
+offset_right = -164.0
+offset_bottom = -48.0
+
+[node name="ShopSelection6" type="TextureButton" parent="Buttons" unique_id=1095524512]
+offset_left = -80.0
+offset_top = -88.0
+offset_right = -40.0
+offset_bottom = -48.0
+
+[node name="return button" type="TextureButton" parent="Buttons" unique_id=2051771471]
+offset_left = -384.0
+offset_top = -205.0
+offset_right = 516.0
+offset_bottom = 695.0
+scale = Vector2(0.1, 0.1)
+texture_normal = ExtResource("5_4lk1x")
+script = ExtResource("6_l5ty7")
+
+[node name="Items" type="Node" parent="." unique_id=263615521]
+
+[node name="HealthBoost" type="Node" parent="Items" unique_id=1256091359]
+script = ExtResource("8_wr3bq")
+
+[connection signal="pressed" from="Buttons/ShopSelection1" to="." method="_on_shop_selection_1_pressed"]
+[connection signal="pressed" from="Buttons/ShopSelection3" to="." method="_on_shop_selection_3_pressed"]
+[connection signal="pressed" from="Buttons/return button" to="." method="_on_return_button_pressed"]

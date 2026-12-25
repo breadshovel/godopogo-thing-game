@@ -63,7 +63,7 @@ signal hit_ground
 @onready var plr = $".."
 
 func init(hitpoints: int, cs3D: CollisionShape3D):
-	self.health = hitpoints
+	self.health = GameState.player_health
 	self.collision_shape = cs3D
 	
 	self.already_on_ground = is_on_floor()

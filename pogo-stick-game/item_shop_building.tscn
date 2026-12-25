@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://d2iy12uf3ie72"]
 
-[ext_resource type="Script" uid="uid://j4445j3w30ga" path="res://pizzaria.gd" id="1_3gqaw"]
+[ext_resource type="Script" uid="uid://b5irs7n37oup1" path="res://item_shop_building.gd" id="1_3gqaw"]
 [ext_resource type="Texture2D" uid="uid://bqkd5j5rxbrda" path="res://healthbar.png" id="2_xwlli"]
 [ext_resource type="Texture2D" uid="uid://br65hft7wa0lw" path="res://healthbar interirori.png" id="3_nrmx8"]
 
@@ -62,7 +62,6 @@ func _process(delta: float) -> void:
 [node name="item_shop" type="StaticBody3D" unique_id=295164461]
 transform = Transform3D(0.53416854, 0, -0.5955367, 0, 0.8, 0, 0.5955367, 0, 0.53416854, 0, 0, 0)
 script = ExtResource("1_3gqaw")
-teleport_pos = Vector3(146.458, 30.2, 137.063)
 
 [node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=547417311]
 transform = Transform3D(8.069884, 0, 0, 0, 8.0532055, 0, 0, 0, 12.866898, 0, 3.5994234, 0)

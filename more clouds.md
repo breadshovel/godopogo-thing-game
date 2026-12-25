@@ -70,19 +70,30 @@
 
 ~~reworked announcement system~~
 
-add inventory system
-
-add shotgun
+~~add shotgun~~
 
 
 
-add ammo
+~~add ammo system~~
 
-add ammo shop
+~~add inventory system~~
 
-add enemy varients and bosses
+~~add ammo shop~~
 
-make world bigger
+~~add enemy varients~~ and bosses
+
+~~make world bigger~~
+
+
+
+make item shop:
+
+&#x09;add item shop that you can go ointo, sends to item shop scene, then when return go back to game
+	make togglable attributes of player
+
+&#x09;make currency thru game state into itemshop and show up in item shop
+
+&#x09;have objects that you can click on and buy, which then toggle player attribute
 
 
 
@@ -94,7 +105,7 @@ polish up the gui ie add sparkles when the meter is done filling
 
 
 
-make it so you can groundpound when standing ontop of enemy
+~~make it so you can groundpound when standing ontop of enemy~~
 
 make it so enemies cant spawn ontop of players
 
@@ -104,13 +115,31 @@ maybe center platform for player
 
 
 
-make a house with regenerating food
+~~make a house with regenerating food~~
 
-add sound effects / music
+~~add sound effects / music~~
 
-add simons models \& stuff
+\---/add simons models \& stuff
 
-add enemy varients \& bosses
+~~add enemy varients~~ \& bosses
+
+
+
+
+
+
+
+WHEN GO BACK TO world out of item shop, have it feed info to character stats, 
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -480,11 +509,16 @@ propeller / jetpack????
 
 rpg???
 
+golden pizza, heals you all the way, maybe even more
+
+stuff like Minecraft potions that give you temporary status effects
+
 
 
 
 
 IDEAS FOR ENEMYS:
+
 
 
 blue: standard
@@ -511,5 +545,19 @@ pogoliminacne make teh background glitchy and flashing in and out of black scree
 
 
 
-character rotating on titlescreen, option to select charcater
+character rotating on titlescreen, option to select character
+
+
+
+
+
+what if there were a bunch of tiny enemies instead of big enemies, jumping on them killed them like goomba, and 
+
+
+
+a training arena in the item shop where you can practice with items before purchase like splatoon
+
+
+
+make egg guy blink
 

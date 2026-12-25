@@ -25,6 +25,7 @@ SignalBus="*uid://d3usddrck5lrl"
 SoundSystem="*uid://bctp1mxra4rbf"
 SpawnSystem="*uid://cg3d0peuavbiq"
 InputEater="*uid://4mh2bghanh3a"
+GameState="*uid://bqhvbxxpkxhvi"
 
 [display]
 

@@ -13,7 +13,7 @@ func _process(delta: float) -> void:
 	pass
 
 func play_check():
-	if $"../..".wave == 1:
+	if GameState.wave == 1:
 		play()
 		volume_db = 0
 	

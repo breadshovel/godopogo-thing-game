@@ -15,8 +15,6 @@ func start() -> void:
 	game_start = false
 	timer.wait_time = 4.0
 	timer.start() # Replace with function body.
-	
-var wave := 1
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -27,7 +25,7 @@ func _process(delta: float) -> void:
 	if timer.time_left <= 2 and timer.time_left >= 1:
 		$"CanvasLayer/GAME START SCREEN/Label2".visible = true
 	if timer.time_left <= 1 and timer.time_left >= 0:
-		$"CanvasLayer/GAME START SCREEN/Label3".text = "WAVE " + str(wave)
+		$"CanvasLayer/GAME START SCREEN/Label3".text = "WAVE " + str(GameState.wave)
 		$"CanvasLayer/GAME START SCREEN/Label".visible = false
 		$"CanvasLayer/GAME START SCREEN/Label2".visible = false
 		$"CanvasLayer/GAME START SCREEN/Label3".visible = true
@@ -38,6 +36,10 @@ func _on_start_game_timer_timeout() -> void:
 	$"CanvasLayer/GAME START SCREEN/Label".visible = false
 	$"CanvasLayer/GAME START SCREEN/Label2".visible = false
 	$"CanvasLayer/GAME START SCREEN/Label3".visible = false
+	
+	$GameplayMusic/BackgroundMusicA.play()
+	$GameplayMusic/BackgroundMusicB.play()
+	
 	game_start = true
 	timer.stop() # Replace with function body.
 	#$BackgroundMusic.start()

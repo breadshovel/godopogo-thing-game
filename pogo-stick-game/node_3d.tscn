@@ -262,6 +262,7 @@ const ENEMY = preload(\"res://enemy.tscn\")
 var enemy_amount := 0
 var game_start = false
 var time_left_at_end
+var item_shop_exists = false
 
 signal all_enemies_dead
 
@@ -273,7 +274,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	enemy_amount = get_child_count()
 	#print(enemy_amount)
-	if enemy_amount == 0 and game_start:
+	if enemy_amount == 0 and game_start and !item_shop_exists:
 		#$\"../buildings\".spawn_item_shop()
 		#game_start = false
 		next_wave()
@@ -286,21 +287,27 @@ func _on_start_game_timer_timeout() -> void:
 	game_start = true
 	SignalBus.game_start.emit()
 	#use math to get exponential amount of enemy growth from wave
-	var enemy_spawn_count = ceil(1.5 ** ($\"..\".wave))
+	var enemy_spawn_count = ceil(1.5 ** (GameState.wave))
 	
 	SpawnSystem.spawn_objects(ENEMY, enemy_spawn_count, $\".\", 3, false, false)
 	
 func next_wave() -> void:
+	$\"../buildings\".spawn_item_shop()
+	item_shop_exists = true
+	$\"../GameplayMusic/BackgroundMusicA\".stop()
+	$\"../GameplayMusic/BackgroundMusicB\".stop()
+	
 	time_left_at_end = $\"../InGameTimer\".time_left
-	$\"..\".wave += 1
+	GameState.wave += 1
+	GameState.player_health = $\"../Player/Body\".health
+	
 	$\"../Player\"._ready()
 	
-	$\"..\".start()
-	game_start = false
-	$\"../CanvasLayer/GAME START SCREEN\".visible = true
-	$\"../CanvasLayer/GAME START SCREEN/Label3\".visible = false
+	#$\"..\".start()
+	#game_start = false
+	#$\"../CanvasLayer/GAME START SCREEN\".visible = true
+	#$\"../CanvasLayer/GAME START SCREEN/Label3\".visible = false
 	all_enemies_dead.emit()
-	
 "
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_hbmba"]
