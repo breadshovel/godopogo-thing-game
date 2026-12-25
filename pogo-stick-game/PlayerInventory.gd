@@ -23,8 +23,10 @@ func select_slot(slot_number: int):
 	current_slot = slot_number
 	gun_object.set_gun(weapons[current_slot])
 
-
 func handle_input(action_name: StringName, inp_state: InputEater.InputState, _delta_time: float):
+	max_slot = weapons.size()
+	print(max_slot)
+	
 	if inp_state != InputEater.InputState.JustPressed: return
 
 	if action_name == SLOT_SELECT_LEFT:

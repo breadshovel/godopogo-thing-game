@@ -29,7 +29,6 @@ script = ExtResource("1_s134s")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=715068212]
 stream = ExtResource("2_37q6m")
-volume_db = -10.989
 autoplay = true
 parameters/looping = true
 

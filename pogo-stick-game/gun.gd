@@ -39,7 +39,7 @@ func _process(delta: float) -> void:
 
 func fire():
 	if zapometer.value >= 100 and !has_node(current_gun):
-		if shots_amount[current_gun] > 0:
+		if shots_amount.get(current_gun) > 0:
 			shoot()
 			return true
 		else:
