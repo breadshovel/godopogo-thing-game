@@ -513,6 +513,10 @@ golden pizza, heals you all the way, maybe even more
 
 stuff like Minecraft potions that give you temporary status effects
 
+automatic gun
+
+sniper
+
 
 
 
@@ -560,4 +564,18 @@ a training arena in the item shop where you can practice with items before purch
 
 
 make egg guy blink
+
+
+
+
+
+\----------------------------------------------------------------------------------
+
+DO THIS AAAAAAAAAAAAAAAAA
+|
+V
+
+when you enter the item shop its top down pixel art like grillbys in undertale
+
+\----------------------------------------------------------------------------------
 

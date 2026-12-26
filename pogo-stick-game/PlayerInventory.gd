@@ -3,17 +3,22 @@ class_name PlayerInventory extends Object
 const SLOT_SELECT_LEFT:		StringName = "scroll_up"
 const SLOT_SELECT_RIGHT:	StringName = "scroll_down"
 
-var min_slot: int = 1
+var min_slot: int = 0
 var max_slot: int = 1
-var current_slot: int = 1
+var current_slot: int = 0
 
 var hotbar_slots: Dictionary[int, HotbarSlot]
 var gun_object: Gun
 
-var weapons = {
-	1: "Pistol",
-	2: "Shotgun"
-}
+var weapons = [
+	"Pistol",
+	"Shotgun"
+]
+
+#all weapons in game so far
+#	"Pistol"
+#	"Shotgun"
+#
 
 func select_slot(slot_number: int):
 	if not is_instance_valid(gun_object): return
@@ -24,8 +29,9 @@ func select_slot(slot_number: int):
 	gun_object.set_gun(weapons[current_slot])
 
 func handle_input(action_name: StringName, inp_state: InputEater.InputState, _delta_time: float):
-	max_slot = weapons.size()
-	print(max_slot)
+	max_slot = weapons.size() - 1
+	#print(max_slot)
+	#print(current_slot)
 	
 	if inp_state != InputEater.InputState.JustPressed: return
 

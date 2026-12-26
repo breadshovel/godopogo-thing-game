@@ -2,6 +2,7 @@ extends Node
 
 var bought = false
 var image = load("res://Textures/ammo_shop/shelf_images/HealthBoost.png")
+var power_level = 1
 
 func activate_purchase():
 	GameState.extra_health = true

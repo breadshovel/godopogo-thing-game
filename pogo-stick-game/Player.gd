@@ -11,11 +11,12 @@ var egg_shells = 0
 var is_on_floor: bool
 
 signal player_died
+signal inventory_instantiated
 
 var inventory: PlayerInventory
 var already_loaded: bool = false
 
-#attributes
+#attributes / flags
 var extra_health = GameState.extra_health
 
 #literally just set starting point
@@ -24,6 +25,7 @@ func _ready() -> void:
 	already_loaded = true
 	
 	inventory = PlayerInventory.new($Gun)
+	inventory_instantiated.emit(inventory)
 	controller = $Body
 	controller.init(manage_starting_health(), $Body/groundpoundcollision/CollisionShape3D)
 	$"../enemies".all_enemies_dead.connect(heal_based_on_time_left)

@@ -1581,7 +1581,6 @@ texture = ExtResource("9_dvobo")
 script = ExtResource("9_l74pm")
 ITEM_HOTBAR_NOT_HELD = ExtResource("9_dvobo")
 ITEM_HOTBAR_HELD = ExtResource("11_m5u2i")
-SLOT_NUMBER = 1
 
 [node name="Sprite2D2" type="Sprite2D" parent="CanvasLayer/Hotbar" unique_id=1044992140]
 position = Vector2(111, 0)
@@ -1589,9 +1588,11 @@ texture = ExtResource("12_7u8at")
 script = ExtResource("9_l74pm")
 ITEM_HOTBAR_NOT_HELD = ExtResource("12_7u8at")
 ITEM_HOTBAR_HELD = ExtResource("13_u85y0")
-SLOT_NUMBER = 2
+SLOT_NUMBER = 1
 
 [node name="Sprite2D3" type="Sprite2D" parent="CanvasLayer/Hotbar" unique_id=2059120008]
+script = ExtResource("9_l74pm")
+SLOT_NUMBER = 2
 
 [node name="Controls" type="HBoxContainer" parent="CanvasLayer" unique_id=1883429521]
 visible = false
