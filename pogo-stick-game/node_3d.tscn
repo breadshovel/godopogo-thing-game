@@ -16,13 +16,12 @@
 [ext_resource type="Texture2D" uid="uid://kqr7g7abgicl" path="res://Textures/pistol hotbar.png" id="9_dvobo"]
 [ext_resource type="Script" uid="uid://b03je0k76cqxe" path="res://HotbarSlot.gd" id="9_l74pm"]
 [ext_resource type="Texture2D" uid="uid://cguntu1h4jwcd" path="res://progress bar empty.png" id="10_cdqbm"]
-[ext_resource type="Texture2D" uid="uid://diwvrgy5minyr" path="res://Textures/pistol hotbar held.png" id="11_m5u2i"]
+[ext_resource type="Texture2D" uid="uid://cxaijmj5knfcw" path="res://Textures/dodgeball hotbar.png" id="11_l74pm"]
 [ext_resource type="Texture2D" uid="uid://cu7421isym660" path="res://progress bar interior3.png" id="11_wlxy5"]
 [ext_resource type="Texture2D" uid="uid://dlemtxvyyne5a" path="res://Textures/shotgun hotbar.png" id="12_7u8at"]
 [ext_resource type="Texture2D" uid="uid://bpqj1fg3xnbqm" path="res://player healthbar exteriroir.png" id="12_dhlwf"]
 [ext_resource type="FontFile" uid="uid://o1c7nd8ddp4x" path="res://Papyrus-Condensed.ttf" id="12_imku0"]
 [ext_resource type="Texture2D" uid="uid://ufloqm520eh4" path="res://player healthbar interior.png" id="13_5t8nk"]
-[ext_resource type="Texture2D" uid="uid://clq81mc8xs7yq" path="res://Textures/shotgun hotbar held.png" id="13_u85y0"]
 [ext_resource type="Texture2D" uid="uid://cdxqqqw0153pa" path="res://zapometer exterior.png" id="14_ealrb"]
 [ext_resource type="Script" uid="uid://c60gcoyew4rnj" path="res://lasers.gd" id="15_3v7ru"]
 [ext_resource type="Texture2D" uid="uid://co44tntkdt2po" path="res://zapometer interior.png" id="15_jsnrv"]
@@ -47,9 +46,9 @@
 [ext_resource type="Texture2D" uid="uid://i7equ54es766" path="res://Textures/pizzas label.png" id="32_x6a8j"]
 [ext_resource type="Script" uid="uid://l33nkh5ow3ee" path="res://eggshells_amount.gd" id="33_wwdad"]
 [ext_resource type="Script" uid="uid://d1vsj5torxj5e" path="res://announcement_system.gd" id="34_ykyjb"]
+[ext_resource type="Texture2D" uid="uid://bpoxlehi6rcs3" path="res://eggshells label.png" id="35_i7r67"]
 [ext_resource type="PackedScene" uid="uid://c7cbl01rvrphq" path="res://meshes/PizzaSlice.blend" id="35_qpkl4"]
 [ext_resource type="Script" uid="uid://brtbo0kexr5w4" path="res://in_game_timer.gd" id="35_vmvb8"]
-[ext_resource type="Texture2D" uid="uid://3v6sf2nuem4r" path="res://Textures/score.png" id="36_i7r67"]
 [ext_resource type="Texture2D" uid="uid://mva1upksq7cu" path="res://purpl;e.png" id="36_vmvb8"]
 [ext_resource type="Script" uid="uid://btc4aovf68mfu" path="res://room_2.gd" id="40_pf4ct"]
 [ext_resource type="Script" uid="uid://h3ldxhqca7fb" path="res://area_3d.gd" id="42_5w2ad"]
@@ -1577,22 +1576,26 @@ offset_bottom = 459.0
 script = ExtResource("8_brp11")
 
 [node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Hotbar" unique_id=1187094821]
+position = Vector2(-111, 0)
 texture = ExtResource("9_dvobo")
 script = ExtResource("9_l74pm")
-ITEM_HOTBAR_NOT_HELD = ExtResource("9_dvobo")
-ITEM_HOTBAR_HELD = ExtResource("11_m5u2i")
 
 [node name="Sprite2D2" type="Sprite2D" parent="CanvasLayer/Hotbar" unique_id=1044992140]
-position = Vector2(111, 0)
 texture = ExtResource("12_7u8at")
 script = ExtResource("9_l74pm")
-ITEM_HOTBAR_NOT_HELD = ExtResource("12_7u8at")
-ITEM_HOTBAR_HELD = ExtResource("13_u85y0")
 SLOT_NUMBER = 1
 
 [node name="Sprite2D3" type="Sprite2D" parent="CanvasLayer/Hotbar" unique_id=2059120008]
+position = Vector2(111, 0)
+texture = ExtResource("11_l74pm")
 script = ExtResource("9_l74pm")
 SLOT_NUMBER = 2
+
+[node name="Sprite2D4" type="Sprite2D" parent="CanvasLayer/Hotbar" unique_id=1185701680]
+position = Vector2(222, 0)
+texture = ExtResource("11_l74pm")
+script = ExtResource("9_l74pm")
+SLOT_NUMBER = 3
 
 [node name="Controls" type="HBoxContainer" parent="CanvasLayer" unique_id=1883429521]
 visible = false
@@ -1698,10 +1701,10 @@ Type = 2
 [node name="Reload" type="TextureProgressBar" parent="CanvasLayer/Meters" unique_id=149227409 groups=["PlayerMeters"]]
 texture_filter = 1
 layout_mode = 0
-offset_left = -226.0
-offset_top = 471.00003
-offset_right = -76.0
-offset_bottom = 971.00006
+offset_left = -88.0
+offset_top = 365.0
+offset_right = 62.0
+offset_bottom = 865.0
 rotation = -1.57033
 scale = Vector2(0.1700815, 0.1700815)
 fill_mode = 2
@@ -1743,6 +1746,18 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("12_imku0")
 theme_override_font_sizes/font_size = 32
 text = "chargometer"
+horizontal_alignment = 2
+
+[node name="ZapometerLabel" type="Label" parent="CanvasLayer/Meters" unique_id=711865812]
+layout_mode = 0
+offset_left = -88.0
+offset_top = 309.0
+offset_right = 16.0
+offset_bottom = 360.0
+scale = Vector2(0.8, 0.8)
+theme_override_fonts/font = ExtResource("12_imku0")
+theme_override_font_sizes/font_size = 32
+text = "reload"
 horizontal_alignment = 2
 
 [node name="DeathScreen" type="Sprite2D" parent="CanvasLayer" unique_id=1330485008]
@@ -1875,9 +1890,9 @@ offset_bottom = 120.00001
 z_index = 1
 texture_filter = 1
 layout_mode = 0
-offset_left = -64.0
-offset_right = -24.000008
-offset_bottom = 24.0
+offset_top = 0.9999924
+offset_right = 39.999985
+offset_bottom = 24.999992
 scale = Vector2(1.6581941, 3.3563783)
 theme_override_fonts/font = ExtResource("8_jsk3o")
 text = "1"
@@ -1888,12 +1903,7 @@ z_index = -1
 texture_filter = 1
 position = Vector2(-20, 19.999992)
 scale = Vector2(0.1439462, 0.22134328)
-texture = ExtResource("36_i7r67")
-
-[node name="Score" type="Sprite2D" parent="CanvasLayer/EggShells" unique_id=4713629]
-position = Vector2(4.333313, 529.5)
-scale = Vector2(0.27222222, 0.27222222)
-texture = ExtResource("36_i7r67")
+texture = ExtResource("35_i7r67")
 
 [node name="AnnouncementSystem" type="Node" parent="CanvasLayer" unique_id=236089977]
 script = ExtResource("34_ykyjb")
@@ -1901,8 +1911,10 @@ script = ExtResource("34_ykyjb")
 [node name="Pizza" type="Control" parent="CanvasLayer" unique_id=736882444]
 layout_mode = 3
 anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 134.0
+offset_top = 43.0
+offset_right = 174.0
+offset_bottom = 83.0
 
 [node name="PizzaAmount" type="Label" parent="CanvasLayer/Pizza" unique_id=858518015]
 z_index = 1

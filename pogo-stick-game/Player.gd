@@ -17,7 +17,18 @@ var inventory: PlayerInventory
 var already_loaded: bool = false
 
 #attributes / flags
-var extra_health = GameState.extra_health
+var extra_health
+
+func apply_flags():
+	#print("GOT HERE")
+	#print(GameState.shotgun_obtained)
+	extra_health = GameState.extra_health
+	#print(inventory.weapons)
+	
+	#genuine burger code vvvvvvv
+	if GameState.shotgun_obtained and not inventory.weapons.has("Shotgun"): inventory.weapons.append("Shotgun")
+	if GameState.dodgeball_obtained and not inventory.weapons.has("Dodgeball"): inventory.weapons.append("Dodgeball")
+	#print(inventory.weapons)
 
 #literally just set starting point
 func _ready() -> void:
@@ -25,6 +36,7 @@ func _ready() -> void:
 	already_loaded = true
 	
 	inventory = PlayerInventory.new($Gun)
+	apply_flags()
 	inventory_instantiated.emit(inventory)
 	controller = $Body
 	controller.init(manage_starting_health(), $Body/groundpoundcollision/CollisionShape3D)

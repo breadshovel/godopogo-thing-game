@@ -3,6 +3,8 @@ extends Node
 var wave := 1
 var extra_health := false
 var player_health = 100
+var shotgun_obtained := false
+var dodgeball_obtained := false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

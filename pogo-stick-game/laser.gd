@@ -3,14 +3,21 @@ extends Area3D
 var speed: float
 var scatter: float
 var despawn_ticks: float
+var size = 1
 
 @onready var player = $"../../Player/Body"
 @onready var forward_direction = (-player.global_transform.basis.z + (Vector3(randf_range(-1, 1), randf_range(-1, 1), randf_range(-1, 1)) * scatter)).normalized()
 var tick := 0.0
 
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass
+	$MeshInstance3D.scale.x *= size
+	#$MeshInstance3D.scale.y *= size
+	$MeshInstance3D.scale.z *= size
+	$CollisionShape3D.scale.x *= size
+	#$CollisionShape3D.scale.y *= size
+	$CollisionShape3D.scale.z *= size
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

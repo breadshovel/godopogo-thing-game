@@ -7,12 +7,11 @@ var min_slot: int = 0
 var max_slot: int = 1
 var current_slot: int = 0
 
-var hotbar_slots: Dictionary[int, HotbarSlot]
+var hotbar_slots: Dictionary[int, HotbarSlot] 
 var gun_object: Gun
 
 var weapons = [
 	"Pistol",
-	"Shotgun"
 ]
 
 #all weapons in game so far
@@ -68,3 +67,5 @@ func _init(gun: Gun):
 	HotbarSlot.REGISTERED.connect(handle_slot_registration)
 
 	HotbarSlot.REGISTER_SLOTS.emit()
+	#max_slot = weapons.size() - 1
+	#select_slot(current_slot)

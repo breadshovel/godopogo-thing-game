@@ -9,6 +9,8 @@
 [ext_resource type="Script" uid="uid://b1ltcxub8fxd5" path="res://return_button.gd" id="6_l5ty7"]
 [ext_resource type="Script" uid="uid://dcbvlu2ocfrxh" path="res://shop_selection.gd" id="6_xswqw"]
 [ext_resource type="Script" uid="uid://chcj56liqy4b" path="res://health_boost.gd" id="8_wr3bq"]
+[ext_resource type="Script" uid="uid://d2p40wn46mui7" path="res://shotgun.gd" id="10_ptnd1"]
+[ext_resource type="Script" uid="uid://copuq4e8dhlbc" path="res://dodgeball.gd" id="11_wn6wm"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_hbmba"]
 animations = [{
@@ -52,44 +54,57 @@ texture = ExtResource("1_grwh7")
 
 [node name="ShopSelection1" type="TextureButton" parent="Buttons" unique_id=947081210]
 texture_filter = 1
-offset_left = -204.0
-offset_top = -240.0
-offset_right = -164.0
-offset_bottom = -200.0
+offset_left = -221.0
+offset_top = -284.0
+offset_right = -181.0
+offset_bottom = -244.0
+scale = Vector2(2, 2)
 script = ExtResource("6_xswqw")
 
 [node name="ShopSelection2" type="TextureButton" parent="Buttons" unique_id=1334693450]
-offset_left = -86.0
-offset_top = -244.0
-offset_right = -46.0
-offset_bottom = -204.0
+texture_filter = 1
+offset_left = -105.0
+offset_top = -284.0
+offset_right = -65.0
+offset_bottom = -244.0
+scale = Vector2(2, 2)
+script = ExtResource("6_xswqw")
 
 [node name="ShopSelection3" type="TextureButton" parent="Buttons" unique_id=1650856679]
 texture_filter = 1
-offset_left = -223.0
-offset_top = -187.0
-offset_right = -183.0
-offset_bottom = -147.0
+offset_left = -225.0
+offset_top = -202.0
+offset_right = -185.0
+offset_bottom = -162.0
 scale = Vector2(2, 2)
 script = ExtResource("6_xswqw")
 
 [node name="ShopSelection4" type="TextureButton" parent="Buttons" unique_id=319129044]
-offset_left = -84.0
-offset_top = -162.0
-offset_right = -44.0
-offset_bottom = -122.0
+texture_filter = 1
+offset_left = -102.0
+offset_top = -202.0
+offset_right = -62.0
+offset_bottom = -162.0
+scale = Vector2(2, 2)
+script = ExtResource("6_xswqw")
 
 [node name="ShopSelection5" type="TextureButton" parent="Buttons" unique_id=1047851279]
-offset_left = -204.0
-offset_top = -88.0
-offset_right = -164.0
-offset_bottom = -48.0
+texture_filter = 1
+offset_left = -222.0
+offset_top = -128.0
+offset_right = -182.0
+offset_bottom = -88.0
+scale = Vector2(2, 2)
+script = ExtResource("6_xswqw")
 
 [node name="ShopSelection6" type="TextureButton" parent="Buttons" unique_id=1095524512]
-offset_left = -80.0
-offset_top = -88.0
-offset_right = -40.0
-offset_bottom = -48.0
+texture_filter = 1
+offset_left = -98.0
+offset_top = -128.0
+offset_right = -58.0
+offset_bottom = -88.0
+scale = Vector2(2, 2)
+script = ExtResource("6_xswqw")
 
 [node name="return button" type="TextureButton" parent="Buttons" unique_id=2051771471]
 offset_left = -384.0
@@ -105,6 +120,10 @@ script = ExtResource("6_l5ty7")
 [node name="HealthBoost" type="Node" parent="Items" unique_id=1256091359]
 script = ExtResource("8_wr3bq")
 
-[connection signal="pressed" from="Buttons/ShopSelection1" to="." method="_on_shop_selection_1_pressed"]
-[connection signal="pressed" from="Buttons/ShopSelection3" to="." method="_on_shop_selection_3_pressed"]
+[node name="Shotgun" type="Node" parent="Items" unique_id=1156762475]
+script = ExtResource("10_ptnd1")
+
+[node name="Dodgeball" type="Node" parent="Items" unique_id=410817829]
+script = ExtResource("11_wn6wm")
+
 [connection signal="pressed" from="Buttons/return button" to="." method="_on_return_button_pressed"]

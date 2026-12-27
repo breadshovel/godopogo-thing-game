@@ -3,13 +3,19 @@ extends Node2D
 
 signal shelves_ready
 
-var item_shelves = [
+@onready var item_shelves = [
 	$Buttons/ShopSelection1,
 	$Buttons/ShopSelection2,
 	$Buttons/ShopSelection3,
 	$Buttons/ShopSelection4,
 	$Buttons/ShopSelection5,
 	$Buttons/ShopSelection6
+]
+
+var items_1 = [
+	"HealthBoost",
+	"Shotgun",
+	"Dodgeball"
 ]
 
 # Called when the node enters the scene tree for the first time.
@@ -30,4 +36,8 @@ func _on_return_button_pressed() -> void:
 	get_tree().change_scene_to_file("res://node_3d.tscn")
 
 func stock_shelves():
-	$Buttons/ShopSelection3.item = "HealthBoost"
+	for i in range(item_shelves.size()):
+		if i <= items_1.size() - 1:
+			item_shelves[i].item = items_1[i]
+#	item_shelves[1].item = "HealthBoost"
+#	$Buttons/ShopSelection6.item = "HealthBoost"

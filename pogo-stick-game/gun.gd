@@ -11,6 +11,7 @@ var shots_cap_amount
 var shoot_sound: Resource
 var shootsound_speed
 var shootsound_start_time
+var bullet_size
 
 @onready var zapometer: MeterProgressBar = $"../../CanvasLayer/Meters/Zapometer"
 
@@ -18,12 +19,14 @@ const RELOAD_TIMER = preload("res://reload_timer.tscn")
 
 var shots_amount = {
 	"Pistol": 10,
-	"Shotgun": 2
+	"Shotgun": 2,
+	"Dodgeball": 1
 }
 
 var ammo_rounds = {
 	"Pistol": 10,
-	"Shotgun": 10
+	"Shotgun": 10,
+	"Dodgeball": 1
 }
 
 # Called when the node enters the scene tree for the first time.
@@ -59,6 +62,7 @@ func set_gun(gun_name):
 		shoot_sound = preload("res://laserShoot.wav")
 		shootsound_start_time = 0
 		shootsound_speed = 2
+		bullet_size = 1
 
 	if gun_name == "Shotgun":
 		shots_cap_amount = 2
@@ -72,6 +76,20 @@ func set_gun(gun_name):
 		shoot_sound = preload("res://Sounds/explosion (1).wav")
 		shootsound_start_time = 0
 		shootsound_speed = 1
+		bullet_size = 1
+		
+	if gun_name == "Dodgeball":
+		shots_cap_amount = 1
+		reload_speed = 9999999
+		bullet_amount = 1
+		bullet_speed = 9
+		scatter = 0
+		bullet_despawn_ticks = 100
+		recoil_amount = 0
+		shoot_sound = preload("res://Sounds/explosion (1).wav")
+		shootsound_start_time = 0
+		shootsound_speed = 1
+		bullet_size = 10
 		
 	current_gun = gun_name
 
@@ -92,7 +110,7 @@ func update_meters(deltaTime):
 	
 func shoot():
 	SoundSystem.play_audiostream(shoot_sound, shootsound_start_time, shootsound_speed)
-	SignalBus.shoot.emit($"../Body", bullet_speed, bullet_amount, scatter, bullet_despawn_ticks)
+	SignalBus.shoot.emit($"../Body", bullet_speed, bullet_amount, scatter, bullet_despawn_ticks, bullet_size)
 	shots_amount[current_gun] -= 1
 	if shots_amount[current_gun] == 0:
 		start_reload()

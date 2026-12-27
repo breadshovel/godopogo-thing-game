@@ -501,6 +501,8 @@ item to seal all enemys below you in a forcefield for a while
 
 direction shield
 
+dash with a dashometer
+
 healthbar expansion (adds golden bar already implemented, wouldn't be there at beginning)
 
 dodgeball (long cooldown and/or disposable, but kills all enemies in a certain direction)
