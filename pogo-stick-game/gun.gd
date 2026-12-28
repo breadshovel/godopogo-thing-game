@@ -12,6 +12,8 @@ var shoot_sound: Resource
 var shootsound_speed
 var shootsound_start_time
 var bullet_size
+var damage
+var bullet_disappear_on_impact
 
 @onready var zapometer: MeterProgressBar = $"../../CanvasLayer/Meters/Zapometer"
 
@@ -63,6 +65,8 @@ func set_gun(gun_name):
 		shootsound_start_time = 0
 		shootsound_speed = 2
 		bullet_size = 1
+		damage = 25
+		bullet_disappear_on_impact = true
 
 	if gun_name == "Shotgun":
 		shots_cap_amount = 2
@@ -77,12 +81,14 @@ func set_gun(gun_name):
 		shootsound_start_time = 0
 		shootsound_speed = 1
 		bullet_size = 1
+		damage = 25
+		bullet_disappear_on_impact = true
 		
 	if gun_name == "Dodgeball":
 		shots_cap_amount = 1
 		reload_speed = 9999999
 		bullet_amount = 1
-		bullet_speed = 9
+		bullet_speed = 45
 		scatter = 0
 		bullet_despawn_ticks = 100
 		recoil_amount = 0
@@ -90,6 +96,8 @@ func set_gun(gun_name):
 		shootsound_start_time = 0
 		shootsound_speed = 1
 		bullet_size = 10
+		damage = 150
+		bullet_disappear_on_impact = false
 		
 	current_gun = gun_name
 
@@ -110,7 +118,7 @@ func update_meters(deltaTime):
 	
 func shoot():
 	SoundSystem.play_audiostream(shoot_sound, shootsound_start_time, shootsound_speed)
-	SignalBus.shoot.emit($"../Body", bullet_speed, bullet_amount, scatter, bullet_despawn_ticks, bullet_size)
+	SignalBus.shoot.emit($"../Body", bullet_speed, bullet_amount, scatter, bullet_despawn_ticks, bullet_size, damage, bullet_disappear_on_impact)
 	shots_amount[current_gun] -= 1
 	if shots_amount[current_gun] == 0:
 		start_reload()

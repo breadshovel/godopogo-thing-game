@@ -122,9 +122,9 @@ func _on_timer_timeout() -> void:
 	else:
 		movement_decision = Vector2(0, -1)
 		
-func take_damage() -> void:
+func take_damage(damage) -> void:
 	SoundSystem.play_audiostream(damage_sound)
-	health -= 25
+	health -= damage
 
 func die() -> void:
 	SignalBus.enemy_died.emit()

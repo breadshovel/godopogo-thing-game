@@ -1911,10 +1911,8 @@ script = ExtResource("34_ykyjb")
 [node name="Pizza" type="Control" parent="CanvasLayer" unique_id=736882444]
 layout_mode = 3
 anchors_preset = 0
-offset_left = 134.0
-offset_top = 43.0
-offset_right = 174.0
-offset_bottom = 83.0
+offset_right = 40.0
+offset_bottom = 40.0
 
 [node name="PizzaAmount" type="Label" parent="CanvasLayer/Pizza" unique_id=858518015]
 z_index = 1
