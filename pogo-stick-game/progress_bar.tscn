@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://cjihjk4pxg7cy"]
+
+[ext_resource type="Texture2D" uid="uid://cguntu1h4jwcd" path="res://progress bar empty.png" id="1_5xu4y"]
+[ext_resource type="Texture2D" uid="uid://g2txqpjenr8b" path="res://Textures/reloadbar.png" id="2_g6pro"]
+
+[node name="Reload" type="TextureProgressBar" unique_id=303375823]
+texture_filter = 1
+offset_right = 150.0
+offset_bottom = 500.0
+rotation = -1.57033
+scale = Vector2(0.1700815, 0.1700815)
+fill_mode = 2
+stretch_margin_bottom = 500
+texture_over = ExtResource("1_5xu4y")
+texture_progress = ExtResource("2_g6pro")

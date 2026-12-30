@@ -39,12 +39,13 @@ var meters: Dictionary[MeterProgressBar.MeterType, MeterProgressBar]
 
 const BITE = preload("res://Sounds/Bite.wav")
 
-
 var ms_captured: bool
 var ground_pound: bool
 var on_high_jump: bool
 var ready_to_jump: bool
 var already_on_ground: bool
+var finished_eating := false
+var eating := false
 
 var charge: float
 var jump_velocity: float
@@ -58,7 +59,14 @@ var recoil_amount
 
 var in_building := false
 
+var pizza_stats = {
+	"heal_amount" = 75,
+	"eat_time" = .5
+}
+
 signal hit_ground
+signal pizza_timer_start
+signal pizza_timer_cancel
 
 @onready var plr = $".."
 
@@ -246,10 +254,27 @@ func _on_groundpoundcollision_body_entered(body: Node3D) -> void:
 		SoundSystem.play_audiostream(GROUND_POUND_SOUND, 0, 1)
 		
 func pizza_healing():
+	var timer = $"../PizzaTimer"
+	
 	if Input.is_action_just_pressed("heal") and GameState.pizza_amount > 0:
-		plr.extra_health_managment(75)
-		GameState.pizza_amount -= 1
-		SoundSystem.play_audiostream(BITE, 0, 1)
+		eating = true
+		pizza_timer_start.emit(pizza_stats.eat_time)
+		Constants.SPEED /= 4
+		
+	if (Input.is_action_just_released("heal") and eating) or finished_eating:
+		pizza_timer_cancel.emit()
+		Constants.SPEED *= 4
+		finished_eating = false
+		eating = false
+
+func _on_pizza_timer_timeout() -> void:
+	plr.extra_health_managment(pizza_stats.heal_amount)
+	GameState.pizza_amount -= 1
+	SoundSystem.play_audiostream(BITE, 0, 1)
+	
+	finished_eating = true
+	eating = false
+	pizza_timer_cancel.emit()
 
 ##extremely stupid way of fixing it
 #func _ready() -> void:

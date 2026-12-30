@@ -605,7 +605,7 @@ wave phase 1 phase 2 phase 3
 
 
 
-purchase function from shop, make money system, pizza time to eat, all items, all enemies
+~~purchase function from shop, make money system,~~ pizza time to eat, all items, all enemies
 
 
 
@@ -614,4 +614,8 @@ purchase function from shop, make money system, pizza time to eat, all items, al
 
 
 IDEA: make shop more like balatro, current eggshells is score, u get a more fixed amount of egg shells at the end of each round, with maybe a time bonus or such, abnd yuou use that to buy at the shop
+
+
+
+IDEA: max inventory size that u can up with upgrades form shop
 
