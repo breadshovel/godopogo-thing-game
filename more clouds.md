@@ -89,7 +89,7 @@
 make item shop:
 
 &#x09;add item shop that you can go ointo, sends to item shop scene, then when return go back to game
-	make togglable attributes of player
+make togglable attributes of player
 
 &#x09;make currency thru game state into itemshop and show up in item shop
 
@@ -129,7 +129,7 @@ maybe center platform for player
 
 
 
-WHEN GO BACK TO world out of item shop, have it feed info to character stats, 
+WHEN GO BACK TO world out of item shop, have it feed info to character stats,
 
 
 
@@ -487,7 +487,7 @@ ITEM IDEAS:
 
 
 
-shotgun
+~~shotgun~~
 
 something that speeds you up
 
@@ -501,13 +501,13 @@ item to seal all enemys below you in a forcefield for a while
 
 direction shield
 
-dash with a dashometer
+dash with a dashometer, or maybe a recoil gun that just shoots air but has crazy recoil
 
-healthbar expansion (adds golden bar already implemented, wouldn't be there at beginning)
+~~healthbar expansion (adds golden bar already implemented, wouldn't be there at beginning)~~
 
-dodgeball (long cooldown and/or disposable, but kills all enemies in a certain direction)
+~~dodgeball (long cooldown and/or disposable, but kills all enemies in a certain direction)~~
 
-propeller / jetpack????
+propeller / jetpack???? (maybe with fuel that refills from ammo crates
 
 rpg???
 
@@ -557,7 +557,7 @@ character rotating on titlescreen, option to select character
 
 
 
-what if there were a bunch of tiny enemies instead of big enemies, jumping on them killed them like goomba, and 
+what if there were a bunch of tiny enemies instead of big enemies, jumping on them killed them like goomba, and
 
 
 
@@ -580,4 +580,38 @@ V
 when you enter the item shop its top down pixel art like grillbys in undertale
 
 \----------------------------------------------------------------------------------
+
+
+
+
+
+need to stay still for a second or bit to eat pizza
+
+
+
+have all items come with upsides and downsides
+
+
+
+can purchase stuff from shop but pizzarias and such randomly pop up that also give free stuff
+
+
+
+
+
+waves come in 3 sections with slightly increasing enemy ammounts, like Minecraft raids, adds time every time you beat all the guys
+
+wave phase 1 phase 2 phase 3
+
+
+
+purchase function from shop, make money system, pizza time to eat, all items, all enemies
+
+
+
+
+
+
+
+IDEA: make shop more like balatro, current eggshells is score, u get a more fixed amount of egg shells at the end of each round, with maybe a time bonus or such, abnd yuou use that to buy at the shop
 

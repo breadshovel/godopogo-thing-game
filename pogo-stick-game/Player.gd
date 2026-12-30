@@ -6,7 +6,7 @@ var body_gloposition: Vector3:
 		return controller.global_position
 
 var ran_out_of_time = false
-var pizza_amount = 3
+#var pizza_amount = 3
 var egg_shells = 0
 var is_on_floor: bool
 
@@ -23,12 +23,21 @@ func apply_flags():
 	#print("GOT HERE")
 	#print(GameState.shotgun_obtained)
 	extra_health = GameState.extra_health
+	if GameState.speed_up_obtained: 
+		$Body.Constants.SPEED = 15
+	else:
+		$Body.Constants.SPEED = 10
 	#print(inventory.weapons)
 	
 	#genuine burger code vvvvvvv
 	if GameState.shotgun_obtained and not inventory.weapons.has("Shotgun"): inventory.weapons.append("Shotgun")
 	if GameState.dodgeball_obtained and not inventory.weapons.has("Dodgeball"): inventory.weapons.append("Dodgeball")
 	#print(inventory.weapons)
+	
+	egg_shells = GameState.egg_shells
+	#pizza_amount = GameState.player_pizza_amount
+	#$Gun.shots_amount = GameState.shots_amount
+	#$Gun.ammo_rounds = GameState.ammo_rounds
 
 #literally just set starting point
 func _ready() -> void:
@@ -40,7 +49,7 @@ func _ready() -> void:
 	inventory_instantiated.emit(inventory)
 	controller = $Body
 	controller.init(manage_starting_health(), $Body/groundpoundcollision/CollisionShape3D)
-	$"../enemies".all_enemies_dead.connect(heal_based_on_time_left)
+	$"../enemies".all_enemies_dead.connect(wave_end_stats_modify)
 	SignalBus.enemy_died.connect(enemy_kill_payout)
 
 func _exit_tree() -> void:
@@ -84,10 +93,12 @@ func _on_in_game_timer_timeout() -> void:
 	#print("GO HERE")
 	#print("timer ran out")
 	
-func heal_based_on_time_left():
+func wave_end_stats_modify():
 	if $"../enemies".time_left_at_end > 10:
 		extra_health_managment(($"../enemies".time_left_at_end - 10) * 2)
-		SignalBus.announce("HEALTH BONUS: +" + str(int(($"../enemies".time_left_at_end - 10) * 2)) + " HEALTH", 1, Vector2(0, 0))
+		egg_shells+=200
+		SignalBus.announce("HEALTH BONUS: +" + str(int(($"../enemies".time_left_at_end - 10) * 2)) + " HEALTH\n"+"EGG SHELL BONUS: + 200", 1, Vector2(0, 0))
+		GameState.player_health = $"../Player/Body".health
 	
 #does the math for adding health beyond a full healthbar
 #written by truman 11/23/2026

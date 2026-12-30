@@ -4,13 +4,18 @@
 [ext_resource type="Script" uid="uid://sshiouw2ld73" path="res://item_shop.gd" id="1_s134s"]
 [ext_resource type="Texture2D" uid="uid://dwwcnir7kr5be" path="res://Textures/ammo_shop/shopkeeper_sprites/shopkeeper_sprite_0.png" id="2_4lk1x"]
 [ext_resource type="AudioStream" uid="uid://dsnvmawtj7h04" path="res://Sounds/itemshop music.ogg" id="2_37q6m"]
+[ext_resource type="Script" uid="uid://dx7c73a4jkrxd" path="res://tool_tip.gd" id="3_cfchi"]
 [ext_resource type="Texture2D" uid="uid://djl7pyrgi6vng" path="res://Textures/ammo_shop/shopkeeper_sprites/shopkeeper_sprite_1.png" id="3_l5ty7"]
 [ext_resource type="Texture2D" uid="uid://cxyhdk4er8cao" path="res://Textures/ammo_shop/return to game.png" id="5_4lk1x"]
 [ext_resource type="Script" uid="uid://b1ltcxub8fxd5" path="res://return_button.gd" id="6_l5ty7"]
 [ext_resource type="Script" uid="uid://dcbvlu2ocfrxh" path="res://shop_selection.gd" id="6_xswqw"]
 [ext_resource type="Script" uid="uid://chcj56liqy4b" path="res://health_boost.gd" id="8_wr3bq"]
+[ext_resource type="Texture2D" uid="uid://bpoxlehi6rcs3" path="res://eggshells label.png" id="9_70s4f"]
 [ext_resource type="Script" uid="uid://d2p40wn46mui7" path="res://shotgun.gd" id="10_ptnd1"]
+[ext_resource type="FontFile" uid="uid://cvtpu8548y1kk" path="res://Jokerman.otf" id="10_t8bhj"]
+[ext_resource type="Script" uid="uid://l33nkh5ow3ee" path="res://eggshells_amount.gd" id="11_cfchi"]
 [ext_resource type="Script" uid="uid://copuq4e8dhlbc" path="res://dodgeball.gd" id="11_wn6wm"]
+[ext_resource type="Script" uid="uid://ewjydjwld0yg" path="res://speedup.gd" id="15_t8bhj"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_hbmba"]
 animations = [{
@@ -28,6 +33,17 @@ animations = [{
 
 [node name="Node2D" type="Node2D" unique_id=75417553]
 script = ExtResource("1_s134s")
+
+[node name="ToolTip" type="Label" parent="." unique_id=844813908]
+z_index = 1
+offset_left = -403.0
+offset_top = 55.0
+offset_right = -322.0
+offset_bottom = 91.0
+theme_override_fonts/font = ExtResource("10_t8bhj")
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+script = ExtResource("3_cfchi")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=715068212]
 stream = ExtResource("2_37q6m")
@@ -72,9 +88,9 @@ script = ExtResource("6_xswqw")
 
 [node name="ShopSelection3" type="TextureButton" parent="Buttons" unique_id=1650856679]
 texture_filter = 1
-offset_left = -225.0
+offset_left = -226.0
 offset_top = -202.0
-offset_right = -185.0
+offset_right = -186.0
 offset_bottom = -162.0
 scale = Vector2(2, 2)
 script = ExtResource("6_xswqw")
@@ -105,6 +121,7 @@ offset_right = -58.0
 offset_bottom = -88.0
 scale = Vector2(2, 2)
 script = ExtResource("6_xswqw")
+metadata/_edit_use_anchors_ = true
 
 [node name="return button" type="TextureButton" parent="Buttons" unique_id=2051771471]
 offset_left = -384.0
@@ -114,6 +131,24 @@ offset_bottom = 695.0
 scale = Vector2(0.1, 0.1)
 texture_normal = ExtResource("5_4lk1x")
 script = ExtResource("6_l5ty7")
+
+[node name="EggshellsLabel" type="Sprite2D" parent="." unique_id=2069163497]
+texture_filter = 1
+position = Vector2(328.1667, -154)
+scale = Vector2(0.13805553, 0.16444445)
+texture = ExtResource("9_70s4f")
+
+[node name="EggshellsAmount" type="Label" parent="EggshellsLabel" unique_id=2030678146]
+z_index = 1
+texture_filter = 1
+offset_left = 114.68801
+offset_top = -133.78381
+offset_right = 154.68799
+offset_bottom = -109.78381
+scale = Vector2(9.8513565, 19.940294)
+theme_override_fonts/font = ExtResource("10_t8bhj")
+text = "1"
+script = ExtResource("11_cfchi")
 
 [node name="Items" type="Node" parent="." unique_id=263615521]
 
@@ -125,5 +160,16 @@ script = ExtResource("10_ptnd1")
 
 [node name="Dodgeball" type="Node" parent="Items" unique_id=410817829]
 script = ExtResource("11_wn6wm")
+
+[node name="Speedup" type="Node" parent="Items" unique_id=156795722]
+script = ExtResource("15_t8bhj")
+
+[node name="ChainBounce" type="Node" parent="Items" unique_id=599850328]
+
+[node name="DoublePizza" type="Node" parent="Items" unique_id=937956907]
+
+[node name="QuickReload" type="Node" parent="Items" unique_id=329380488]
+
+[node name="Shield" type="Node" parent="Items" unique_id=279555217]
 
 [connection signal="pressed" from="Buttons/return button" to="." method="_on_return_button_pressed"]

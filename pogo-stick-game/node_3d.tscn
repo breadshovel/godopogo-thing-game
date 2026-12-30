@@ -44,7 +44,7 @@
 [ext_resource type="Script" uid="uid://c7u51xvyv5xvp" path="res://pizza_spawn_timer.gd" id="30_riyl1"]
 [ext_resource type="Script" uid="uid://fmcoanwao3j5" path="res://pizza_container.gd" id="31_72tv7"]
 [ext_resource type="Texture2D" uid="uid://i7equ54es766" path="res://Textures/pizzas label.png" id="32_x6a8j"]
-[ext_resource type="Script" uid="uid://l33nkh5ow3ee" path="res://eggshells_amount.gd" id="33_wwdad"]
+[ext_resource type="Script" uid="uid://uw2c6putl02a" path="res://eggshells_amount_local_player_aaaa.gd" id="34_l74pm"]
 [ext_resource type="Script" uid="uid://d1vsj5torxj5e" path="res://announcement_system.gd" id="34_ykyjb"]
 [ext_resource type="Texture2D" uid="uid://bpoxlehi6rcs3" path="res://eggshells label.png" id="35_i7r67"]
 [ext_resource type="PackedScene" uid="uid://c7cbl01rvrphq" path="res://meshes/PizzaSlice.blend" id="35_qpkl4"]
@@ -1701,10 +1701,10 @@ Type = 2
 [node name="Reload" type="TextureProgressBar" parent="CanvasLayer/Meters" unique_id=149227409 groups=["PlayerMeters"]]
 texture_filter = 1
 layout_mode = 0
-offset_left = -88.0
-offset_top = 365.0
-offset_right = 62.0
-offset_bottom = 865.0
+offset_left = -851.0
+offset_top = 261.0
+offset_right = -701.0
+offset_bottom = 761.0
 rotation = -1.57033
 scale = Vector2(0.1700815, 0.1700815)
 fill_mode = 2
@@ -1748,12 +1748,12 @@ theme_override_font_sizes/font_size = 32
 text = "chargometer"
 horizontal_alignment = 2
 
-[node name="ZapometerLabel" type="Label" parent="CanvasLayer/Meters" unique_id=711865812]
+[node name="ReloadLabel" type="Label" parent="CanvasLayer/Meters" unique_id=711865812]
 layout_mode = 0
-offset_left = -88.0
-offset_top = 309.0
-offset_right = 16.0
-offset_bottom = 360.0
+offset_left = -881.0
+offset_top = 202.0
+offset_right = -777.0
+offset_bottom = 253.0
 scale = Vector2(0.8, 0.8)
 theme_override_fonts/font = ExtResource("12_imku0")
 theme_override_font_sizes/font_size = 32
@@ -1896,7 +1896,7 @@ offset_bottom = 24.999992
 scale = Vector2(1.6581941, 3.3563783)
 theme_override_fonts/font = ExtResource("8_jsk3o")
 text = "1"
-script = ExtResource("33_wwdad")
+script = ExtResource("34_l74pm")
 
 [node name="EggshellsLabel" type="Sprite2D" parent="CanvasLayer/EggShells" unique_id=1272911107]
 z_index = -1

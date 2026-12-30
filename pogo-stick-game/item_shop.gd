@@ -15,7 +15,8 @@ signal shelves_ready
 var items_1 = [
 	"HealthBoost",
 	"Shotgun",
-	"Dodgeball"
+	"Dodgeball",
+	"Speedup"
 ]
 
 # Called when the node enters the scene tree for the first time.

@@ -21,6 +21,10 @@ func _on_despawn_timer_timeout() -> void:
 func _on_pizzaria_body_entered(body: Node3D) -> void:
 	if body.get_parent().name == "Player":
 		get_tree().change_scene_to_file("res://item_shop.tscn")
+		GameState.egg_shells = body.get_parent().egg_shells
+		#GameState.pizza_amount = body.get_parent().pizza_amount
+		GameState.shots_amount = body.get_parent().get_node("Gun").shots_amount
+		GameState.ammo_rounds = body.get_parent().get_node("Gun").ammo_rounds
 		#body.global_position = teleport_pos
 		#SignalBus.pizzaria_entered.emit()
 		#SignalBus.player_teleport_position = Vector3(global_position.x, global_position.y + 10, global_position.z)

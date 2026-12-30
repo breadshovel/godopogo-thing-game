@@ -68,6 +68,7 @@ func _process(delta: float) -> void:
 "
 
 [node name="Pizza" type="Area3D" unique_id=159552378]
+visible = false
 script = ExtResource("1_i514n")
 
 [node name="CSGBakedCollisionShape3D" type="CollisionShape3D" parent="." unique_id=285657869]

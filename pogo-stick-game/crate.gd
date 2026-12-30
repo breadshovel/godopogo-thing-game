@@ -6,7 +6,9 @@ const DESPAWN_LENGTH := 20
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass#$DespawnTimer.start(DESPAWN_LENGTH) # Replace with function body.
+	GameState.pizzaria_pizzas += 3
+	GameState.ammo_crates += 5
+	#pass#$DespawnTimer.start(DESPAWN_LENGTH) # Replace with function body.
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -18,7 +20,8 @@ func _on_body_entered(body: Node3D) -> void:
 		var gun = plr.get_node("Gun")
 		
 		for i in gun.ammo_rounds:
-			gun.ammo_rounds[i] += 5
+			gun.ammo_rounds[i] += GameState.ammo_crates
+			GameState.ammo_crates = 0
 		#plr.extra_health_managment(75)
 		queue_free()
 

@@ -33,6 +33,9 @@ var ammo_rounds = {
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	if GameState.shots_amount != null and GameState.ammo_rounds != null:
+		shots_amount = GameState.shots_amount
+		ammo_rounds = GameState.ammo_rounds
 	#set_gun("Shotgun") # Replace with function body.
 	#print("SHOTS AMOUNT: " + str(shots_amount["Pistol"]))
 	SignalBus.reload_completed.connect(finished_reloading)
@@ -85,8 +88,8 @@ func set_gun(gun_name):
 		bullet_disappear_on_impact = true
 		
 	if gun_name == "Dodgeball":
-		shots_cap_amount = 1
-		reload_speed = 9999999
+		shots_cap_amount = 3
+		reload_speed = 10
 		bullet_amount = 1
 		bullet_speed = 45
 		scatter = 0

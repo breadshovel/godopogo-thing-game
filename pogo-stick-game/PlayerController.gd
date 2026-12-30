@@ -246,9 +246,9 @@ func _on_groundpoundcollision_body_entered(body: Node3D) -> void:
 		SoundSystem.play_audiostream(GROUND_POUND_SOUND, 0, 1)
 		
 func pizza_healing():
-	if Input.is_action_just_pressed("heal") and plr.pizza_amount > 0:
+	if Input.is_action_just_pressed("heal") and GameState.pizza_amount > 0:
 		plr.extra_health_managment(75)
-		plr.pizza_amount -= 1
+		GameState.pizza_amount -= 1
 		SoundSystem.play_audiostream(BITE, 0, 1)
 
 ##extremely stupid way of fixing it
