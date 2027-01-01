@@ -39,6 +39,7 @@ func _process(delta: float) -> void:
 			tick = 0
 			tick2 = 0
 			get_tree().change_scene_to_file("res://titlescreen.tscn")
+			GameState.attribute_reset()
 			plr.process_mode = Node.PROCESS_MODE_INHERIT
 			player.stop()
 			died = false

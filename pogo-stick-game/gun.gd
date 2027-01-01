@@ -19,6 +19,12 @@ var bullet_disappear_on_impact
 
 const RELOAD_TIMER = preload("res://reload_timer.tscn")
 
+var max_shots = {
+	"Pistol": 10,
+	"Shotgun": 2,
+	"Dodgeball": 1	
+}
+
 var shots_amount = {
 	"Pistol": 10,
 	"Shotgun": 2,
@@ -28,7 +34,7 @@ var shots_amount = {
 var ammo_rounds = {
 	"Pistol": 10,
 	"Shotgun": 10,
-	"Dodgeball": 1
+	"Dodgeball": 3
 }
 
 # Called when the node enters the scene tree for the first time.
@@ -36,6 +42,12 @@ func _ready() -> void:
 	if GameState.shots_amount != null and GameState.ammo_rounds != null:
 		shots_amount = GameState.shots_amount
 		ammo_rounds = GameState.ammo_rounds
+		
+	# GET GUN STATS FROM GAMESTATE
+	shots_amount = GameState.shots_amount
+	ammo_rounds = GameState.ammo_rounds	
+	max_shots = GameState.max_shots
+		
 	#set_gun("Shotgun") # Replace with function body.
 	#print("SHOTS AMOUNT: " + str(shots_amount["Pistol"]))
 	SignalBus.reload_completed.connect(finished_reloading)
@@ -57,7 +69,7 @@ func fire():
 func set_gun(gun_name):
 	
 	if gun_name == "Pistol":
-		shots_cap_amount = 10
+		shots_cap_amount = GameState.max_shots["Pistol"]
 		reload_speed = 1
 		bullet_amount = 1
 		bullet_speed = 90
@@ -72,7 +84,7 @@ func set_gun(gun_name):
 		bullet_disappear_on_impact = true
 
 	if gun_name == "Shotgun":
-		shots_cap_amount = 2
+		shots_cap_amount = GameState.max_shots["Shotgun"]
 		reload_speed = 4
 		bullet_amount = 45
 		bullet_speed = 90
@@ -88,7 +100,7 @@ func set_gun(gun_name):
 		bullet_disappear_on_impact = true
 		
 	if gun_name == "Dodgeball":
-		shots_cap_amount = 3
+		shots_cap_amount = GameState.max_shots["Dodgeball"]
 		reload_speed = 10
 		bullet_amount = 1
 		bullet_speed = 45

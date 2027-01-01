@@ -17,9 +17,9 @@ func _ready() -> void:
 	$MeshInstance3D.scale.x *= size
 	#$MeshInstance3D.scale.y *= size
 	$MeshInstance3D.scale.z *= size
-	$CollisionShape3D.scale.x *= size
+	$CollisionShape3D.scale.x *= size * 3/2
 	#$CollisionShape3D.scale.y *= size
-	$CollisionShape3D.scale.z *= size
+	$CollisionShape3D.scale.z *= size * 3/2
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

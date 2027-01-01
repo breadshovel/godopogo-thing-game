@@ -519,6 +519,8 @@ automatic gun
 
 sniper
 
+ricocheting bullets
+
 
 
 
@@ -605,7 +607,7 @@ wave phase 1 phase 2 phase 3
 
 
 
-~~purchase function from shop, make money system,~~ pizza time to eat, all items, all enemies
+~~purchase function from shop, make money system, pizza time to eat~~, all items, all enemies
 
 
 
@@ -618,4 +620,18 @@ IDEA: make shop more like balatro, current eggshells is score, u get a more fixe
 
 
 IDEA: max inventory size that u can up with upgrades form shop
+
+
+
+
+
+INSPIRED BY POSTVOID, CRUELTY SQUAD, ROUNDS, (also balatro)
+
+
+
+attribute/shop system is like rounds X balatro
+
+
+
+FOR CHAIN GROUNDPOUND, HAVE THE TIME MINIGAME OF THE CURSOR GOIGNA CROSS THE LINE, NEEDING TO TIEM IT WHEN ITS IN A SQUARE, SPEEDS UP EVERY BOUNCE
 

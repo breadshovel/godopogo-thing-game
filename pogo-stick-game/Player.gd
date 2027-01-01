@@ -22,11 +22,9 @@ var extra_health
 func apply_flags():
 	#print("GOT HERE")
 	#print(GameState.shotgun_obtained)
-	extra_health = GameState.extra_health
-	if GameState.speed_up_obtained: 
-		$Body.Constants.SPEED = 15
-	else:
-		$Body.Constants.SPEED = 10
+	#extra_health = GameState.extra_health
+	$Body.pizza_stats.eat_time = GameState.pizza_stats.eat_time
+	$Body.Constants.SPEED = GameState.player_speed
 	#print(inventory.weapons)
 	
 	#genuine burger code vvvvvvv
@@ -104,24 +102,26 @@ func wave_end_stats_modify():
 #written by truman 11/23/2026
 func extra_health_managment(added_health):
 	
-	if extra_health:
-		if controller.health >= 100:
-			controller.health += (added_health / 2)
-		
-		elif (controller.health + added_health) > 100:
-			var difference = (100 - controller.health)
-			var extra = (added_health - difference) / 2
-			
-			controller.health = 100 + extra
-			
-		else:
-			controller.health += added_health
-			
-		if controller.health > 200: controller.health = 200 
-	else:
-		controller.health += added_health
-		
-		if controller.health > 100: controller.health = 100
+	#if extra_health:
+		#if controller.health >= 100:
+			#controller.health += (added_health / 2)
+		#
+		#elif (controller.health + added_health) > 100:
+			#var difference = (100 - controller.health)
+			#var extra = (added_health - difference) / 2
+			#
+			#controller.health = 100 + extra
+			#
+		#else:
+			#controller.health += added_health
+			#
+		#if controller.health > 200: controller.health = 200 
+	#else:
+	controller.health += added_health
+	if controller.health > GameState.max_health: controller.health = GameState.max_health
+	
+	print(controller.health)
+	print(GameState.max_health)
 	
 func enemy_kill_payout():
 	egg_shells += int($"../ComboSystem".eggshells_payout() * $"../InGameTimer".start_amount / $"../InGameTimer".time_left)

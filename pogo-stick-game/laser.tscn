@@ -25,7 +25,7 @@ transform = Transform3D(-8.482063e-09, 0.19404697, 0, -0.19404697, -8.482063e-09
 mesh = SubResource("CylinderMesh_hbmba")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=231965693]
-transform = Transform3D(-8.482063e-09, 0.19404697, 0, -0.19404697, -8.482063e-09, 0, 0, 0, 0.19404697, -2.3988562e-07, -0.00035762787, 0)
+transform = Transform3D(-1.3113417e-08, 0.19, 0, -0.3, -8.305164e-09, 0, 0, 0, 0.3, -2.3988562e-07, -0.00035762787, 0)
 shape = SubResource("ConvexPolygonShape3D_tuemg")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

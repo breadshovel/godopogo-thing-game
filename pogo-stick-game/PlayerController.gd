@@ -172,7 +172,7 @@ func physics_control(delta: float):
 		health = 0
 		
 	#------------------IF RIGHT CLICK USE A PIZZA I GUESS-------------
-	pizza_healing()
+	pizza_logic()
 	
 	
 	
@@ -253,13 +253,16 @@ func _on_groundpoundcollision_body_entered(body: Node3D) -> void:
 		body.knockback()
 		SoundSystem.play_audiostream(GROUND_POUND_SOUND, 0, 1)
 		
-func pizza_healing():
+func pizza_logic():
 	var timer = $"../PizzaTimer"
 	
 	if Input.is_action_just_pressed("heal") and GameState.pizza_amount > 0:
-		eating = true
-		pizza_timer_start.emit(pizza_stats.eat_time)
-		Constants.SPEED /= 4
+		if pizza_stats.eat_time == 0:
+			pizza_eat()
+		else:
+			eating = true
+			pizza_timer_start.emit(pizza_stats.eat_time)
+			Constants.SPEED /= 4
 		
 	if (Input.is_action_just_released("heal") and eating) or finished_eating:
 		pizza_timer_cancel.emit()
@@ -268,9 +271,7 @@ func pizza_healing():
 		eating = false
 
 func _on_pizza_timer_timeout() -> void:
-	plr.extra_health_managment(pizza_stats.heal_amount)
-	GameState.pizza_amount -= 1
-	SoundSystem.play_audiostream(BITE, 0, 1)
+	pizza_eat()
 	
 	finished_eating = true
 	eating = false
@@ -295,3 +296,8 @@ func declare_in_building():
 func declare_out_building():
 	in_building = false
 	$"../../CanvasLayer/Meters/Chargeometer".texture_over = $"../../CanvasLayer/Meters/Chargeometer".PROGRESS_BAR_EMPTY
+	
+func pizza_eat():
+	plr.extra_health_managment(pizza_stats.heal_amount)
+	GameState.pizza_amount -= 1
+	SoundSystem.play_audiostream(BITE, 0, 1)

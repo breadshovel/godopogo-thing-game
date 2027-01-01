@@ -16,6 +16,14 @@
 [ext_resource type="Script" uid="uid://l33nkh5ow3ee" path="res://eggshells_amount.gd" id="11_cfchi"]
 [ext_resource type="Script" uid="uid://copuq4e8dhlbc" path="res://dodgeball.gd" id="11_wn6wm"]
 [ext_resource type="Script" uid="uid://ewjydjwld0yg" path="res://speedup.gd" id="15_t8bhj"]
+[ext_resource type="Script" uid="uid://cbqh3vo0bbc8u" path="res://chain_bounce.gd" id="17_8mnuk"]
+[ext_resource type="Script" uid="uid://cxwd64km21j7l" path="res://quick_reload.gd" id="18_0l3jt"]
+[ext_resource type="Script" uid="uid://bkqrwufturbpi" path="res://shield.gd" id="19_y1ry2"]
+[ext_resource type="Script" uid="uid://cwoj43lrgstr4" path="res://instant_pizza_eating.gd" id="20_qubqh"]
+[ext_resource type="Script" uid="uid://pr473tqb5hur" path="res://quick_charge.gd" id="21_0l3jt"]
+[ext_resource type="Script" uid="uid://dw4boi07i4qn3" path="res://richocheting_bullets.gd" id="21_7surt"]
+[ext_resource type="Script" uid="uid://bdg7rng53llb2" path="res://pizza_item.gd" id="23_y2vjj"]
+[ext_resource type="Script" uid="uid://cpcr4gyetpuvw" path="res://ammo.gd" id="24_l88iv"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_hbmba"]
 animations = [{
@@ -165,11 +173,29 @@ script = ExtResource("11_wn6wm")
 script = ExtResource("15_t8bhj")
 
 [node name="ChainBounce" type="Node" parent="Items" unique_id=599850328]
+script = ExtResource("17_8mnuk")
 
 [node name="DoublePizza" type="Node" parent="Items" unique_id=937956907]
 
 [node name="QuickReload" type="Node" parent="Items" unique_id=329380488]
+script = ExtResource("18_0l3jt")
 
 [node name="Shield" type="Node" parent="Items" unique_id=279555217]
+script = ExtResource("19_y1ry2")
+
+[node name="QuickEat" type="Node" parent="Items" unique_id=35003699]
+script = ExtResource("20_qubqh")
+
+[node name="RichochetingBullets" type="Node" parent="Items" unique_id=187873804]
+script = ExtResource("21_7surt")
+
+[node name="QuickCharge" type="Node" parent="Items" unique_id=213225036]
+script = ExtResource("21_0l3jt")
+
+[node name="Pizza" type="Node" parent="Items" unique_id=2055043009]
+script = ExtResource("23_y2vjj")
+
+[node name="Ammo" type="Node" parent="Items" unique_id=333112190]
+script = ExtResource("24_l88iv")
 
 [connection signal="pressed" from="Buttons/return button" to="." method="_on_return_button_pressed"]

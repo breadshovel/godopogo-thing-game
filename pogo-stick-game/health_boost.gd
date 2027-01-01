@@ -6,9 +6,14 @@ var power_level = 1
 var price = 100
 
 func activate_purchase():
-	GameState.extra_health = true
+	GameState.pizza_stats.eat_time += 0.5
 	#GameState.shotgun_obtained = true
 	#play chaching sound WILL ADD LATER
 	bought = true
 	image = null
-	GameState.player_health = 200
+	GameState.add_health(100)
+
+	
+	
+#++ +100 health
+#-- +0.5 eating time

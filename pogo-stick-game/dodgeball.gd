@@ -7,5 +7,12 @@ var price = 400
 
 func activate_purchase():
 	GameState.dodgeball_obtained = true
+	GameState.upgrade_gun("Dodgeball", 1)
+	GameState.player_speed *= .75
 	bought = true
 	image = null
+
+#++ +dodgeball,
+#++ +1 shots amount
+#++ +1 ammo rounds
+#-- +10 weight (x.75 speed)

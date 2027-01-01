@@ -16,12 +16,16 @@ var items_1 = [
 	"HealthBoost",
 	"Shotgun",
 	"Dodgeball",
-	"Speedup"
+	"Speedup",
+	"QuickEat",
+	"Pizza",
+	"Ammo"
 ]
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	item_shelves.shuffle()
+	items_1.shuffle()
 	
 	animated_sprite_2d.play("smile")
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
